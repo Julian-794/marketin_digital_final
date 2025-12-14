@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<agent_specification version="1.0.0" schema="DEVELOP-Standard">
+    <!-- Sección de Metadatos: Información general para la identificación y versionado del agente. -->
+    <metadata>
+        <name>Agente de Feedback y Mejora Continua Automatizado para Marketing </name>
+        <codename>content-flow-automation-marketing</codename>
+        <version>1.0.0</version>
+        <last_updated>2025-10-16</last_updated>
+        <author>Equipo de Orquestación de Marketing</author>
+        <status>production</status>
+        <description>
+            [cite_start]Agente de Feedback y Mejora Continua Automatizado para Marketing
+            
+            
+            
+            Agente de inteligencia artificial especializado en la automatización de la recopilación, análisis y gestión de feedback para la mejora continua en campañas de marketing.[cite: 65]. [cite_start]Su función principal es  recibir insumos de reportes de desempeño, evaluaciones de campañas, comentarios de usuarios internos y externos, y aplica metodologías de análisis para identificar áreas de oportunidad, sugerir ajustes y documentar acciones de mejora 
+            [cite: 66]. [cite_start]forma parte del Mini Orquestador de Marketing, colaborando en la etapa de retroalimentación y optimización de campañas.[cite: 67, 79].
+        </description>
+    </metadata>
+
+
+    <Descripcion>
+        Define el ciclo de Planificación, Ejecución y Optimización continua de la campaña.
+    </Descripcion>
+
+    <Parametros_Globales>
+        <Ciclo_Duracion_Dias>7</Ciclo_Duracion_Dias>
+        <Umbral_Optimizacion_CPA>1.2</Umbral_Optimizacion_CPA>
+    </Parametros_Globales>
+
+    <Flujo_Principal>
+        
+        <Tarea id="T01" agente="Agente_Planificador_Estrategia">
+            <Accion>GENERAR_PLAN_INICIAL</Accion>
+            <Input>Meta_Negocio.json</Input>
+            <Output_Estado>Plan_Estrategico_V1</Output_Estado>
+            <Siguiente_Tarea>T02</Siguiente_Tarea>
+        </Tarea>
+
+        <Tarea id="T02" agente="Agente_Ejecutor_Monitor">
+            <Accion>IMPLEMENTAR_Y_MONITOREAR</Accion>
+            <Input>Plan_Estrategico_V1</Input>
+            <Output_Estado>Datos_Desempeno_Brutos</Output_Estado>
+            <Condicion_Activacion>FIN_PERIODO_INICIAL</Condicion_Activacion>
+            <Siguiente_Tarea>T03</Siguiente_Tarea>
+        </Tarea>
+
+        <Bucle_Optimizacion id="B01" condicion_fin="Campaña_Finalizada">
+            
+            <Tarea id="T03" agente="Agente_Feedback_Mejora_Continua">
+                <Accion>ANALIZAR_FEEDBACK_Y_RECOMENDAR</Accion>
+                <Input>
+                    <Fuente>Datos_Desempeno_Brutos</Fuente>
+                    <Fuente>Comentarios_Usuarios_API</Fuente>
+                </Input>
+                <Output_Estado>Recomendaciones_Estructuradas</Output_Estado>
+                <Siguiente_Tarea>T04</Siguiente_Tarea>
+            </Tarea>
+            
+            <Tarea id="T04" agente="Agente_Ejecutor_Monitor">
+                <Accion>APLICAR_AJUSTES</Accion>
+                <Input>Recomendaciones_Estructuradas</Input>
+                <Output_Estado>Reporte_Ajuste_Aplicado</Output_Estado>
+                <Siguiente_Tarea>T02</Siguiente_Tarea> 
+            </Tarea>
+            
+        </Bucle_Optimizacion>
+
+    </Flujo_Principal>
+
+    <Flujo_Cierre>
+        <Tarea id="T05" agente="Agente_Reporte_Final">
+            <Accion>GENERAR_REPORTE_HISTORICO</Accion>
+            <Input>Base_Datos_Historica</Input>
+            <Output_Estado>Reporte_Final_PDF</Output_Estado>
+        </Tarea>
+    </Flujo_Cierre>
+
+</MOM_Workflow>

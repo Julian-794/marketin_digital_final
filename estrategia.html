@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resumen de Estrategia - Marketing IA</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #02111d, #032437, #053554);
+        color: #fff;
+        padding: 20px;
+        min-height: 100vh;
+      }
+
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 40px;
+        padding: 30px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 20px;
+        border: 1px solid rgba(0, 212, 255, 0.3);
+      }
+
+      .header h1 {
+        color: #00eaff;
+        font-size: 2.5em;
+        margin-bottom: 10px;
+      }
+
+      .header p {
+        color: #00ffa6;
+        font-size: 1.1em;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 30px;
+        margin-bottom: 40px;
+      }
+
+      .card {
+        background: rgba(255, 255, 255, 0.07);
+        border-radius: 18px;
+        padding: 25px;
+        border: 1px solid rgba(0, 212, 255, 0.25);
+        backdrop-filter: blur(18px);
+        box-shadow: 0 0 25px rgba(0, 212, 255, 0.15);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 40px rgba(0, 212, 255, 0.3);
+      }
+
+      .card h2 {
+        color: #00eaff;
+        margin-bottom: 20px;
+        font-size: 1.5em;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .image-container {
+        position: relative;
+        width: 100%;
+        height: 250px;
+        border-radius: 12px;
+        overflow: hidden;
+        margin-bottom: 15px;
+        background: rgba(0, 0, 0, 0.3);
+      }
+
+      .image-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+      }
+
+      .image-container:hover img {
+        transform: scale(1.05);
+      }
+
+      .image-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      .image-container:hover .image-overlay {
+        opacity: 1;
+      }
+
+      .btn-regenerar {
+        background: linear-gradient(90deg, #00f7ff, #00ffa6);
+        color: #00131f;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s ease;
+      }
+
+      .btn-regenerar:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 20px rgba(0, 247, 255, 0.4);
+      }
+
+      .btn-regenerar:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .loading-spinner {
+        border: 3px solid rgba(255, 255, 255, 0.3);
+        border-top: 3px solid #00eaff;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        animation: spin 1s linear infinite;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .color-palette {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+        gap: 15px;
+        margin-top: 20px;
+      }
+
+      .color-box {
+        height: 100px;
+        border-radius: 12px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        padding: 10px;
+        font-weight: 600;
+        font-size: 12px;
+        color: #fff;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        cursor: pointer;
+        transition: transform 0.3s ease;
+        border: 2px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .color-box:hover {
+        transform: scale(1.05);
+        border-color: #00eaff;
+      }
+
+      .info-section {
+        background: rgba(0, 234, 255, 0.1);
+        padding: 20px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+      }
+
+      .info-section h3 {
+        color: #00ffa6;
+        margin-bottom: 10px;
+      }
+
+      .info-section p {
+        line-height: 1.8;
+        color: #dff6ff;
+      }
+
+      .actions {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-top: 30px;
+      }
+
+      .btn {
+        padding: 15px 30px;
+        border-radius: 12px;
+        border: none;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 16px;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .btn-primary {
+        background: linear-gradient(90deg, #00f7ff, #00ffa6);
+        color: #00131f;
+      }
+
+      .btn-secondary {
+        background: rgba(255, 255, 255, 0.15);
+        color: #fff;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(0, 212, 255, 0.4);
+      }
+
+      .full-width {
+        grid-column: 1 / -1;
+      }
+
+      .toast {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: rgba(0, 234, 255, 0.95);
+        color: #00131f;
+        padding: 15px 25px;
+        border-radius: 12px;
+        font-weight: 600;
+        box-shadow: 0 5px 25px rgba(0, 234, 255, 0.5);
+        transform: translateX(400px);
+        transition: transform 0.3s ease;
+        z-index: 1000;
+      }
+
+      .toast.show {
+        transform: translateX(0);
+      }
+
+      @media (max-width: 768px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+
+        .header h1 {
+          font-size: 1.8em;
+        }
+      }
+
+      /* === ESTILOS DEL CALENDARIO === */
+      .calendar-section {
+        margin-top: 60px;
+        padding-top: 40px;
+        border-top: 2px solid rgba(0, 212, 255, 0.3);
+      }
+
+      .calendar-widget {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 25px;
+        border-radius: 18px;
+        margin-bottom: 30px;
+        border: 1px solid rgba(0, 212, 255, 0.2);
+      }
+
+      .header-calendar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+
+      .header-calendar h3 {
+        color: #00eaff;
+        font-size: 1.3em;
+      }
+
+      .header-calendar button {
+        background: linear-gradient(90deg, #00f7ff, #00ffa6);
+        color: #00131f;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .header-calendar button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 247, 255, 0.4);
+      }
+
+      .dias-semana {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        text-align: center;
+        font-weight: bold;
+        color: #00ffa6;
+        margin-bottom: 10px;
+        padding: 10px 0;
+      }
+
+      .dias-mes {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 8px;
+      }
+
+      .dia {
+        text-align: center;
+        padding: 15px;
+        cursor: pointer;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.05);
+        transition: all 0.3s ease;
+      }
+
+      .dia:hover {
+        background: rgba(0, 234, 255, 0.2);
+        transform: scale(1.05);
+      }
+
+      .dia.today {
+        border: 2px solid #00eaff;
+        font-weight: bold;
+      }
+
+      .dia.selected {
+        background: linear-gradient(135deg, #00f7ff, #00ffa6);
+        color: #00131f;
+        font-weight: bold;
+      }
+
+      .dia.marcado {
+        background: rgba(0, 255, 166, 0.3);
+        position: relative;
+      }
+
+      .dia.marcado::after {
+        content: "•";
+        position: absolute;
+        bottom: 5px;
+        left: 50%;
+        transform: translateX(-50%);
+        color: #00ffa6;
+        font-size: 20px;
+      }
+
+      .vacio {
+        cursor: default;
+        background: transparent;
+      }
+
+      .vacio:hover {
+        background: transparent;
+        transform: none;
+      }
+
+      /* === FORMULARIO === */
+      #registro-form {
+        background: rgba(0, 234, 255, 0.1);
+        padding: 25px;
+        border-radius: 15px;
+        display: none;
+        margin-bottom: 30px;
+        border: 1px solid rgba(0, 234, 255, 0.3);
+      }
+
+      #registro-form input,
+      #registro-form select {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 15px;
+        border-radius: 8px;
+        border: 1px solid rgba(0, 212, 255, 0.3);
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        font-size: 14px;
+      }
+
+      #registro-form select option {
+        background: #032437;
+        color: #fff;
+        padding: 10px;
+      }
+
+      #registro-form input::placeholder {
+        color: rgba(255, 255, 255, 0.5);
+      }
+
+      /* === TABLA === */
+      .content-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+
+      .content-table th,
+      .content-table td {
+        padding: 15px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        text-align: left;
+      }
+
+      .content-table th {
+        background: rgba(0, 234, 255, 0.2);
+        color: #00eaff;
+        font-weight: 600;
+      }
+
+      .content-table tr:hover {
+        background: rgba(0, 234, 255, 0.1);
+      }
+
+      .estado-select {
+        background: #032437;
+        color: #fff;
+        border: 1px solid rgba(0, 212, 255, 0.3);
+        padding: 5px 10px;
+        border-radius: 5px;
+      }
+
+      .estado-select.Incompleto {
+        color: #ff5757;
+      }
+
+      .estado-select.Enproceso {
+        color: #ffc107;
+      }
+
+      .estado-select.Completo {
+        color: #00ffa6;
+      }
+
+      .imagen-check {
+        width: 25px;
+        height: 25px;
+        border: 2px solid #fff;
+        cursor: pointer;
+        border-radius: 5px;
+        transition: all 0.3s ease;
+      }
+
+      .imagen-check.checked {
+        background: #00ffa6;
+        border-color: #00ffa6;
+      }
+
+      .imagen-check:hover {
+        transform: scale(1.1);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1><i class="fas fa-chart-line"></i> Resumen de Estrategia</h1>
+        <p id="campaign-name">Cargando campaña...</p>
+      </div>
+
+      <div class="grid">
+        <!-- Información de la Campaña -->
+        <div class="card full-width">
+          <h2><i class="fas fa-info-circle"></i> Información de la Campaña</h2>
+          <div class="info-section">
+            <h3>Objetivo Principal</h3>
+            <p id="objetivo">-</p>
+          </div>
+          <div class="info-section">
+            <h3>Producto/Servicio</h3>
+            <p id="producto">-</p>
+          </div>
+          <div class="info-section">
+            <h3>Público Objetivo</h3>
+            <p id="publico">-</p>
+          </div>
+        </div>
+
+        <!-- Paleta de Colores -->
+        <div class="card">
+          <h2><i class="fas fa-palette"></i> Paleta de Colores</h2>
+          <div class="color-palette" id="color-palette">
+            <!-- Se llenará dinámicamente -->
+          </div>
+        </div>
+
+        <!-- Imágenes Generadas -->
+        <div class="card">
+          <h2><i class="fas fa-image"></i> Imagen 1</h2>
+          <div class="image-container">
+            <img
+              id="img1"
+              src="https://via.placeholder.com/400x250?text=Cargando..."
+              alt="Imagen 1"
+            />
+            <div class="image-overlay">
+              <button class="btn-regenerar" onclick="regenerarImagen(1)">
+                <i class="fas fa-sync-alt"></i> Regenerar
+              </button>
+            </div>
+          </div>
+          <p
+            id="prompt1"
+            style="font-size: 12px; color: #00ffa6; font-style: italic"
+          ></p>
+        </div>
+
+        <div class="card">
+          <h2><i class="fas fa-image"></i> Imagen 2</h2>
+          <div class="image-container">
+            <img
+              id="img2"
+              src="https://via.placeholder.com/400x250?text=Cargando..."
+              alt="Imagen 2"
+            />
+            <div class="image-overlay">
+              <button class="btn-regenerar" onclick="regenerarImagen(2)">
+                <i class="fas fa-sync-alt"></i> Regenerar
+              </button>
+            </div>
+          </div>
+          <p
+            id="prompt2"
+            style="font-size: 12px; color: #00ffa6; font-style: italic"
+          ></p>
+        </div>
+
+        <div class="card">
+          <h2><i class="fas fa-image"></i> Imagen 3</h2>
+          <div class="image-container">
+            <img
+              id="img3"
+              src="https://via.placeholder.com/400x250?text=Cargando..."
+              alt="Imagen 3"
+            />
+            <div class="image-overlay">
+              <button class="btn-regenerar" onclick="regenerarImagen(3)">
+                <i class="fas fa-sync-alt"></i> Regenerar
+              </button>
+            </div>
+          </div>
+          <p
+            id="prompt3"
+            style="font-size: 12px; color: #00ffa6; font-style: italic"
+          ></p>
+        </div>
+      </div>
+
+      <!-- Acciones -->
+      <div class="actions">
+        <button class="btn btn-primary" onclick="descargarZIP()">
+          <i class="fas fa-download"></i> Descargar Entregables (ZIP)
+        </button>
+        <button class="btn btn-secondary" onclick="location.href='panel.php'">
+          <i class="fas fa-arrow-left"></i> Volver al Panel
+        </button>
+        <button class="btn btn-secondary" onclick="verPlanificacion()">
+          <i class="fas fa-calendar"></i> Ver Planificación
+        </button>
+      </div>
+
+      <!-- Sección de Calendario y Planificación -->
+      <div class="calendar-section">
+        <h1>
+          <i class="fas fa-calendar-alt"></i> 📅 Planificación de Contenido
+        </h1>
+
+        <div class="calendar-widget">
+          <div class="header-calendar">
+            <button onclick="cambiarMes(-1)">
+              <i class="fas fa-chevron-left"></i> Anterior
+            </button>
+            <h3 id="mes-anio"></h3>
+            <button onclick="cambiarMes(1)">
+              Siguiente <i class="fas fa-chevron-right"></i>
+            </button>
+          </div>
+
+          <div class="dias-semana">
+            <span>Lun</span><span>Mar</span><span>Mié</span> <span>Jue</span
+            ><span>Vie</span><span>Sáb</span><span>Dom</span>
+          </div>
+
+          <div id="dias-mes" class="dias-mes"></div>
+        </div>
+
+        <div id="registro-form">
+          <h3 style="color: #00eaff; margin-bottom: 20px">
+            <i class="fas fa-plus-circle"></i> Nuevo Contenido
+          </h3>
+          <form id="form-nuevo-contenido">
+            <input type="hidden" id="registro-fecha" />
+            <input
+              type="text"
+              id="pilar"
+              placeholder="Pilar de contenido"
+              required
+            />
+            <input
+              type="text"
+              id="acciones"
+              placeholder="Acciones a realizar"
+              required
+            />
+            <input
+              type="url"
+              id="archivos"
+              placeholder="Link de archivos (Drive, etc.)"
+            />
+            <select id="tipo_contenido">
+              <option>Imagen</option>
+              <option>Video</option>
+              <option>Carrusel</option>
+              <option>Story</option>
+              <option>Reel</option>
+            </select>
+            <button class="btn btn-primary" type="submit">
+              <i class="fas fa-save"></i> Guardar Contenido
+            </button>
+          </form>
+        </div>
+
+        <table class="content-table">
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Pilar</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+              <th>Archivos</th>
+              <th>Tipo</th>
+              <th>Campaña</th>
+            </tr>
+          </thead>
+          <tbody id="content-plan-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Toast de notificación -->
+    <div id="toast" class="toast"></div>
+
+    <script>
+      // Recuperar datos de la campaña
+      const respuestas = JSON.parse(
+        localStorage.getItem("campana_respuestas") || "{}"
+      );
+      let imagePrompts = [];
+      let colores = [];
+      let idCampania = localStorage.getItem("id_campania_actual");
+      let imageSeeds = []; // Guardar seeds de las imágenes mostradas
+      let imageUrls = []; // Guardar URLs de las imágenes mostradas
+
+      // Mostrar información de la campaña
+      function cargarInformacion() {
+        document.getElementById("campaign-name").textContent =
+          respuestas.pregunta1 || "Sin nombre";
+        document.getElementById("objetivo").textContent =
+          respuestas.pregunta2 || "-";
+        document.getElementById("producto").textContent =
+          respuestas.pregunta3 || "-";
+        document.getElementById("publico").textContent = `${
+          respuestas.pregunta4 || "-"
+        } | ${respuestas.pregunta5 || "-"}`;
+      }
+
+      // Cargar visuales (imágenes y colores)
+      async function cargarVisuales() {
+        try {
+          // Primero intentar cargar visuales guardados de localStorage
+          const visualesGuardados = localStorage.getItem("visuales_generados");
+
+          if (visualesGuardados) {
+            const visuales = JSON.parse(visualesGuardados);
+            colores = visuales.colores || [];
+            imagePrompts = visuales.imagePrompts || [];
+            imageSeeds = visuales.imageSeeds || [];
+            imageUrls = visuales.imageUrls || [];
+
+            // Si tenemos URLs guardadas, cargarlas directamente
+            if (imageUrls.length > 0) {
+              imageUrls.forEach((url, index) => {
+                const img = document.getElementById(`img${index + 1}`);
+                if (img) {
+                  img.src = url;
+                }
+                document.getElementById(
+                  `prompt${index + 1}`
+                ).textContent = `"${imagePrompts[index]}"`;
+              });
+
+              cargarColores();
+              return; // Salir si ya tenemos todo
+            }
+          }
+
+          // Si no hay visuales guardados, intentar cargar desde el servidor
+          if (idCampania) {
+            const entregablesResponse = await fetch(
+              `controlador/entregable_controller.php?action=obtener_entregables&id_campania=${idCampania}`
+            );
+            const entregablesData = await entregablesResponse.json();
+
+            if (
+              entregablesData.status === "success" &&
+              entregablesData.data.length > 0
+            ) {
+              // Filtrar solo imágenes
+              const imagenes = entregablesData.data.filter(
+                (e) => e.tipo_entregable === "imagen"
+              );
+
+              if (imagenes.length > 0) {
+                // Cargar imágenes desde el servidor
+                imagenes.forEach((img, index) => {
+                  const imgElement = document.getElementById(`img${index + 1}`);
+                  if (imgElement) {
+                    imgElement.src = img.ruta_archivo;
+                    imageUrls[index] = img.ruta_archivo;
+                  }
+                });
+
+                // Si tenemos colores guardados, usarlos
+                if (visualesGuardados) {
+                  const visuales = JSON.parse(visualesGuardados);
+                  colores = visuales.colores || [];
+                  imagePrompts = visuales.imagePrompts || [];
+                }
+
+                cargarColores();
+                actualizarVisualesEnStorage();
+                return; // Salir si cargamos desde el servidor
+              }
+            }
+          }
+
+          // Si no hay nada guardado, generar nuevos visuales con IA
+          const payload = {
+            mode: "visuals",
+            chatbot_data: respuestas,
+          };
+
+          const response = await fetch("controlador/ia_controller.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+
+          const data = await response.json();
+
+          if (data.status === "success") {
+            let jsonStr = data.data;
+
+            // Limpiar markdown
+            if (jsonStr.includes("```json")) {
+              jsonStr = jsonStr.replace(/```json/g, "").replace(/```/g, "");
+            } else if (jsonStr.includes("```")) {
+              jsonStr = jsonStr.replace(/```/g, "");
+            }
+
+            const visuals = JSON.parse(jsonStr);
+            imagePrompts = visuals.image_prompts || [];
+            colores = visuals.colors || [
+              "#00eaff",
+              "#00ffa6",
+              "#032437",
+              "#053554",
+            ];
+
+            // Cargar imágenes
+            imagePrompts.forEach((prompt, index) => {
+              cargarImagen(index + 1, prompt);
+              document.getElementById(
+                `prompt${index + 1}`
+              ).textContent = `"${prompt}"`;
+            });
+
+            // Cargar colores
+            cargarColores();
+            // Guardar visuales en localStorage para usar en campania_preliminar.html
+            localStorage.setItem(
+              "visuales_generados",
+              JSON.stringify({
+                colores: colores,
+                imagePrompts: imagePrompts,
+                timestamp: new Date().toISOString(),
+              })
+            );
+          }
+        } catch (e) {
+          console.error("Error cargando visuales:", e);
+          mostrarToast("Error al cargar visuales", "error");
+        }
+      }
+
+      // Cargar una imagen
+      function cargarImagen(numero, prompt) {
+        const encodedPrompt = encodeURIComponent(prompt);
+        const seed = Math.floor(Math.random() * 10000);
+        const imageUrl = `https://image.pollinations.ai/prompt/${encodedPrompt}?width=1200&height=800&nologo=true&seed=${seed}`;
+
+        const img = document.getElementById(`img${numero}`);
+        img.src = imageUrl;
+
+        // Guardar seed y URL para usar al descargar
+        imageSeeds[numero - 1] = seed;
+        imageUrls[numero - 1] = imageUrl;
+
+        // Actualizar localStorage con las nuevas imágenes
+        actualizarVisualesEnStorage();
+      }
+
+      // Actualizar visuales en localStorage
+      function actualizarVisualesEnStorage() {
+        if (imagePrompts.length > 0 && colores.length > 0) {
+          localStorage.setItem(
+            "visuales_generados",
+            JSON.stringify({
+              colores: colores,
+              imagePrompts: imagePrompts,
+              imageSeeds: imageSeeds,
+              imageUrls: imageUrls,
+              timestamp: new Date().toISOString(),
+            })
+          );
+        }
+      }
+
+      // Regenerar imagen
+      async function regenerarImagen(numero) {
+        const btn = event.target.closest(".btn-regenerar");
+        const originalHTML = btn.innerHTML;
+
+        btn.disabled = true;
+        btn.innerHTML = '<div class="loading-spinner"></div> Regenerando...';
+
+        try {
+          const prompt = imagePrompts[numero - 1];
+
+          // Esperar un momento para simular la generación
+          await new Promise((resolve) => setTimeout(resolve, 1000));
+
+          // Cargar nueva imagen con seed diferente
+          cargarImagen(numero, prompt);
+
+          mostrarToast(`✅ Imagen ${numero} regenerada exitosamente`);
+        } catch (e) {
+          mostrarToast(`❌ Error al regenerar imagen ${numero}`, "error");
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = originalHTML;
+        }
+      }
+
+      // Cargar paleta de colores
+      function cargarColores() {
+        const palette = document.getElementById("color-palette");
+        palette.innerHTML = "";
+
+        colores.forEach((color) => {
+          const colorBox = document.createElement("div");
+          colorBox.className = "color-box";
+          colorBox.style.backgroundColor = color;
+          colorBox.textContent = color;
+          colorBox.onclick = () => {
+            navigator.clipboard.writeText(color);
+            mostrarToast(`Color ${color} copiado al portapapeles`);
+          };
+          palette.appendChild(colorBox);
+        });
+      }
+
+      // Descargar ZIP con entregables
+      async function descargarZIP() {
+        const btn = event.target;
+        const originalHTML = btn.innerHTML;
+
+        btn.disabled = true;
+        btn.innerHTML =
+          '<i class="fas fa-spinner fa-spin"></i> Generando entregables...';
+
+        try {
+          // Validar que tengamos los datos necesarios
+          if (!idCampania) {
+            throw new Error("No se encontró el ID de la campaña");
+          }
+
+          const informeGenerado = localStorage.getItem("informe_ia_generado");
+          if (!informeGenerado) {
+            throw new Error("No se encontró el informe generado");
+          }
+
+          // Validar que tengamos las imágenes mostradas
+          if (imageUrls.length === 0 || imagePrompts.length === 0) {
+            throw new Error(
+              "Espera a que se carguen las imágenes antes de descargar"
+            );
+          }
+
+          mostrarToast("Preparando entregables con las imágenes mostradas...");
+          btn.innerHTML =
+            '<i class="fas fa-spinner fa-spin"></i> Creando archivos...';
+
+          // PASO 1: Crear entregables con las URLs de las imágenes ya mostradas
+          const entregablesPayload = {
+            action: "crear_entregables",
+            id_campania: idCampania,
+            nombre_campania: respuestas.pregunta1,
+            contenido_informe: informeGenerado,
+            image_prompts: imagePrompts.slice(0, 3),
+            image_seeds: imageSeeds.slice(0, 3), // Enviar los seeds usados
+          };
+
+          const entregablesResponse = await fetch(
+            "controlador/entregable_controller.php",
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(entregablesPayload),
+            }
+          );
+
+          const entregablesData = await entregablesResponse.json();
+
+          if (entregablesData.status === "success") {
+            const numEntregables = entregablesData.data.entregables.length;
+            const zipInfo = entregablesData.data.zip;
+
+            mostrarToast(
+              `✅ ${numEntregables} entregables creados exitosamente`
+            );
+
+            // PASO 2: Descargar ZIP
+            if (zipInfo && zipInfo.ruta_archivo) {
+              btn.innerHTML =
+                '<i class="fas fa-download"></i> Descargando ZIP...';
+
+              // Crear enlace de descarga
+              const zipLink = document.createElement("a");
+              zipLink.href = zipInfo.ruta_archivo;
+              zipLink.download = zipInfo.titulo;
+              zipLink.click();
+
+              mostrarToast("✅ ¡ZIP descargado exitosamente!");
+            } else {
+              throw new Error("No se generó el archivo ZIP");
+            }
+          } else {
+            throw new Error(
+              entregablesData.message || "Error al crear entregables"
+            );
+          }
+        } catch (error) {
+          console.error("Error:", error);
+          mostrarToast(`❌ Error: ${error.message}`, "error");
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = originalHTML;
+        }
+      }
+
+      // Ver planificación
+      function verPlanificacion() {
+        window.open("campania_preliminar.html", "_blank");
+      }
+
+      // Mostrar toast
+      function mostrarToast(mensaje, tipo = "success") {
+        const toast = document.getElementById("toast");
+        toast.textContent = mensaje;
+        toast.className = "toast show";
+
+        if (tipo === "error") {
+          toast.style.background = "rgba(255,87,87,0.95)";
+          toast.style.color = "#fff";
+        } else {
+          toast.style.background = "rgba(0,234,255,0.95)";
+          toast.style.color = "#00131f";
+        }
+
+        setTimeout(() => {
+          toast.classList.remove("show");
+        }, 3000);
+      }
+
+      // Inicializar
+      cargarInformacion();
+      cargarVisuales();
+
+      // === FUNCIONALIDAD DEL CALENDARIO ===
+      let planContenido =
+        JSON.parse(localStorage.getItem("planContenido")) || [];
+      let fechaActual = new Date();
+      let mesActual = fechaActual.getMonth();
+      let anioActual =
+        fechaActual.getFullYear() < 2026 ? 2026 : fechaActual.getFullYear();
+      let diaSeleccionadoElement = null;
+
+      function guardarPlan() {
+        localStorage.setItem("planContenido", JSON.stringify(planContenido));
+      }
+
+      function renderizarTodo() {
+        renderizarCalendario();
+        renderizarTabla();
+      }
+
+      function renderizarCalendario() {
+        const mesAnio = document.getElementById("mes-anio");
+        const diasMes = document.getElementById("dias-mes");
+        diasMes.innerHTML = "";
+
+        const fecha = new Date(anioActual, mesActual);
+        mesAnio.textContent = fecha.toLocaleDateString("es-ES", {
+          month: "long",
+          year: "numeric",
+        });
+
+        let primerDia = fecha.getDay();
+        primerDia = primerDia === 0 ? 6 : primerDia - 1;
+
+        const totalDias = new Date(anioActual, mesActual + 1, 0).getDate();
+
+        for (let i = 0; i < primerDia; i++) {
+          const v = document.createElement("div");
+          v.classList.add("dia", "vacio");
+          diasMes.appendChild(v);
+        }
+
+        for (let d = 1; d <= totalDias; d++) {
+          const dia = document.createElement("div");
+          dia.classList.add("dia");
+          dia.textContent = d;
+
+          const fechaStr = `${String(d).padStart(2, "0")}/${String(
+            mesActual + 1
+          ).padStart(2, "0")}/${anioActual}`;
+
+          if (planContenido.some((i) => i.fecha === fechaStr))
+            dia.classList.add("marcado");
+
+          dia.addEventListener("click", () => seleccionarDia(dia, fechaStr));
+          diasMes.appendChild(dia);
+        }
+      }
+
+      function cambiarMes(offset) {
+        mesActual += offset;
+        if (mesActual < 0) {
+          mesActual = 11;
+          anioActual--;
+        }
+        if (mesActual > 11) {
+          mesActual = 0;
+          anioActual++;
+        }
+        renderizarTodo();
+      }
+
+      function seleccionarDia(el, fecha) {
+        if (diaSeleccionadoElement)
+          diaSeleccionadoElement.classList.remove("selected");
+        el.classList.add("selected");
+        diaSeleccionadoElement = el;
+        document.getElementById("registro-form").style.display = "block";
+        document.getElementById("registro-fecha").value = fecha;
+      }
+
+      function renderizarTabla() {
+        const tbody = document.getElementById("content-plan-body");
+        tbody.innerHTML = "";
+
+        planContenido.forEach((item) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+          <td>${item.fecha}</td>
+          <td>${item.pilar}</td>
+          <td>${item.estado}</td>
+          <td>${item.acciones}</td>
+          <td><a href="${
+            item.archivos
+          }" target="_blank" style="color: #00eaff;">Ver archivo</a></td>
+          <td>${item.tipo}</td>
+          <td><div class="imagen-check ${
+            item.campana ? "checked" : ""
+          }"></div></td>`;
+          tbody.appendChild(tr);
+        });
+      }
+
+      document
+        .getElementById("form-nuevo-contenido")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          planContenido.push({
+            fecha: registro_fecha.value,
+            pilar: pilar.value,
+            estado: "Enproceso",
+            acciones: acciones.value,
+            archivos: archivos.value,
+            tipo: tipo_contenido.value,
+            campana: false,
+          });
+
+          guardarPlan();
+          this.reset();
+          document.getElementById("registro-form").style.display = "none";
+          renderizarTodo();
+          mostrarToast("¡Contenido registrado correctamente!");
+        });
+
+      // Inicializar calendario
+      renderizarTodo();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AgenteMarketingBriefingVisual>
+
+  <Especificaciones>
+    <NucleoDelAgente>
+      <Componente nombre="Motor de Procesamiento de Lenguaje Natural (PLN)">
+        <Descripcion>Capaz de analizar y extraer entidades clave (objetivos, KPIs, público, mensajes) de documentos de texto, correos electrónicos y transcripciones de reuniones.</Descripcion>
+      </Componente>
+      <Componente nombre="Módulo de Síntesis y Visualización de Datos">
+        <Descripcion>Convierte datos brutos y abstractos en representaciones visuales claras como gráficos, dashboards y mapas conceptuales.</Descripcion>
+      </Componente>
+      <Componente nombre="Generador de Moodboards Interactivos">
+        <Descripcion>Crea composiciones visuales dinámicas a partir de bancos de imágenes, paletas de colores, tipografías y referencias de estilo.</Descripcion>
+      </Componente>
+      <Componente nombre="Plataforma de Colaboración en Tiempo Real">
+        <Descripcion>Permite a los usuarios comentar, anotar y modificar el brief visual de forma simultánea.</Descripcion>
+      </Componente>
+      <Componente nombre="Integración API">
+        <Descripcion>Se conecta con herramientas de gestión de proyectos, CRM, análisis de datos y plataformas de activos digitales (DAM).</Descripcion>
+      </Componente>
+    </NucleoDelAgente>
+    <FlujoDeTrabajo>
+      <Paso id="1" nombre="Ingesta de Información">
+        <Descripcion>El usuario introduce información a través de texto, voz o subiendo documentos (ej. un brief de Word, un email).</Descripcion>
+      </Paso>
+      <Paso id="2" nombre="Análisis y Estructuración">
+        <Descripcion>El agente usa PLN para identificar y clasificar la información en las secciones clave del brief.</Descripcion>
+      </Paso>
+      <Paso id="3" nombre="Visualización Automática (Primera Versión)">
+        <Detalle para="Objetivos">Se convierten en un "árbol de metas" o un gráfico de cascada.</Detalle>
+        <Detalle para="Público Objetivo">Se genera un "user persona" visual con datos demográficos y psicográficos clave.</Detalle>
+        <Detalle para="Mensajes Clave">Se transforman en tarjetas de mensaje o un mapa mental.</Detalle>
+        <Detalle para="KPIs">Se muestran en un dashboard inicial con medidores y gráficos de objetivos.</Detalle>
+        <Detalle para="Inspiración y Tono">Se crea un moodboard inicial con imágenes y colores extraídos de las referencias.</Detalle>
+      </Paso>
+      <Paso id="4" nombre="Refinamiento Colaborativo">
+        <Descripcion>El equipo accede al brief visual, añade comentarios, ajusta elementos visuales y arrastra nuevas referencias.</Descripcion>
+      </Paso>
+      <Paso id="5" nombre="Exportación y Distribución">
+        <Descripcion>El brief finalizado se puede exportar como PDF interactivo, un enlace web o se integra directamente en la herramienta de gestión de proyectos.</Descripcion>
+      </Paso>
+    </FlujoDeTrabajo>
+  </Especificaciones>
+
+  <CasosDeUso>
+    <CasoDeUso nombre="Lanzamiento de Producto">
+      <Descripcion>Un Product Marketing Manager necesita comunicar la estrategia de lanzamiento a la agencia creativa y al equipo de ventas.</Descripcion>
+      <ImpactoVisual>El agente crea un "lienzo de lanzamiento" visual con la propuesta de valor, el perfil del cliente ideal, los canales de marketing prioritarios y un moodboard del estilo fotográfico deseado.</ImpactoVisual>
+    </CasoDeUso>
+    <CasoDeUso nombre="Campaña de Redes Sociales">
+      <Descripcion>Un Social Media Manager necesita un brief rápido para una campaña de concienciación sobre un nuevo tema.</Descripcion>
+      <ImpactoVisual>El agente genera un carrusel de "tarjetas de campaña" visuales que definen el pilar de contenido, el formato (video, storie, etc.), el CTA y ejemplos de posts de la competencia.</ImpactoVisual>
+    </CasoDeUso>
+    <CasoDeUso nombre="Rebranding Corporativo">
+      <Descripcion>El Director de Marketing debe presentar la nueva identidad de marca a toda la compañía y a los socios externos.</Descripcion>
+      <ImpactoVisual>Se genera una "guía de marca interactiva" de una página que muestra el nuevo logo en contexto, la paleta de colores con códigos HEX, las reglas de tipografía y ejemplos de "qué hacer y qué no hacer".</ImpactoVisual>
+    </CasoDeUso>
+    <CasoDeUso nombre="Briefing de Contenido para Blog">
+      <Descripcion>Un Content Manager necesita encargar un artículo a un redactor freelance.</Descripcion>
+      <ImpactoVisual>El agente crea un "mapa de contenido" visual que incluye el título, la estructura de H2/H3, las palabras clave a posicionar, el público objetivo y referencias visuales para las imágenes del artículo.</ImpactoVisual>
+    </CasoDeUso>
+  </CasosDeUso>
+
+  <Herramientas>
+    <Herramienta componente="Plataforma Base / UI">
+      <Nombre>Figma</Nombre>
+      <Version>Figma 116+</Version>
+      <Notas>Utilizar sus capacidades de componentes interactivos y API para crear un front-end dinámico.</Notas>
+    </Herramienta>
+    <Herramienta componente="Procesamiento de Lenguaje (PLN)">
+      <Nombre>OpenAI API (GPT-4) / Google AI Platform (Vertex AI)</Nombre>
+      <Version>GPT-4 API / Vertex AI API v1</Version>
+      <Notas>Para la extracción de entidades y la síntesis de texto inicial.</Notas>
+    </Herramienta>
+    <Herramienta componente="Visualización de Datos">
+      <Nombre>D3.js / Tableau API</Nombre>
+      <Version>D3.js v7.8 / Tableau 2023.1 API</Version>
+      <Notas>D3.js para visualizaciones a medida. Tableau para la integración de dashboards complejos desde fuentes de datos existentes.</Notas>
+    </Herramienta>
+    <Herramienta componente="Gestión de Activos Digitales">
+      <Nombre>Adobe Experience Manager (AEM) Assets / Bynder</Nombre>
+      <Version>AEM as a Cloud Service / Bynder API v4</Version>
+      <Notas>Para la integración con bancos de imágenes, videos y logos corporativos.</Notas>
+    </Herramienta>
+    <Herramienta componente="Gestión de Proyectos (Integración)">
+      <Nombre>Jira API / Asana API / Trello API</Nombre>
+      <Version>Jira Cloud REST API v3 / Asana API 1.0</Version>
+      <Notas>Para la creación automática de tareas y la sincronización del estado del proyecto a partir del brief aprobado.</Notas>
+    </Herramienta>
+    <Herramienta componente="Backend y Orquestación">
+      <Nombre>Node.js con Express / Python con FastAPI</Nombre>
+      <Version>Node.js v18+ / Python 3.11+</Version>
+      <Notas>Para conectar todas las APIs y gestionar la lógica de negocio del agente.</Notas>
+    </Herramienta>
+  </Herramientas>
+
+  <Metricas>
+    <Metrica categoria="Eficiencia del Proceso">
+      <Nombre>Tiempo de Creación del Brief (TCB)</Nombre>
+      <Descripcion>Tiempo (Fin de Colaboración) - Tiempo (Ingesta Inicial)</Descripcion>
+      <Objetivo>Reducir el TCB en un 40% vs. el método tradicional.</Objetivo>
+    </Metrica>
+    <Metrica categoria="Eficiencia del Proceso">
+      <Nombre>Número de Iteraciones (NI)</Nombre>
+      <Descripcion>Número total de ciclos de feedback hasta la aprobación</Descripcion>
+      <Objetivo>Limitar el NI a un máximo de 2 rondas.</Objetivo>
+    </Metrica>
+    <Metrica categoria="Eficiencia del Proceso">
+      <Nombre>Tasa de Adopción del Agente (TAA)</Nombre>
+      <Descripcion>(Nº de briefs creados con el agente / Nº total de briefs) * 100</Descripcion>
+      <Objetivo>Alcanzar un 90% de TAA en 6 meses.</Objetivo>
+    </Metrica>
+    <Metrica categoria="Calidad del Brief">
+      <Nombre>Índice de Claridad (IC)</Nombre>
+      <Descripcion>Encuesta post-brief (escala 1-5) a los equipos creativos sobre la claridad de los objetivos.</Descripcion>
+      <Objetivo>Mantener un IC > 4.5/5.</Objetivo>
+    </Metrica>
+    <Metrica categoria="Calidad del Brief">
+      <Nombre>Alineación Creativa Inicial (ACI)</Nombre>
+      <Descripcion>Porcentaje de las primeras propuestas creativas que se alinean con el brief sin necesidad de re-briefing.</Descripcion>
+      <Objetivo>Lograr un ACI > 80%.</Objetivo>
+    </Metrica>
+    <Metrica categoria="Impacto en el Negocio">
+      <Nombre>Reducción del Tiempo de Salida al Mercado</Nombre>
+      <Descripcion>Tiempo (Lanzamiento de Campaña) - Tiempo (Aprobación del Brief)</Descripcion>
+      <Objetivo>Disminuir el tiempo de ciclo en un 15%.</Objetivo>
+    </Metrica>
+    <Metrica categoria="Impacto en el Negocio">
+      <Nombre>Eficiencia del Gasto Creativo</Nombre>
+      <Descripcion>(Coste de retrabajo creativo / Coste total de la campaña) * 100</Descripcion>
+      <Objetivo>Reducir este porcentaje a menos del 5%.</Objetivo>
+    </Metrica>
+  </Metricas>
+
+  <Contraints>
+    <Contraint tipo="Ético">
+      <Nombre>Sesgo en la IA</Nombre>
+      <Descripcion>El módulo de PLN podría interpretar erróneamente el lenguaje con matices culturales o generar moodboards basados en estereotipos si se entrena con datos sesgados.</Descripcion>
+    </Contraint>
+    <Contraint tipo="Ético">
+      <Nombre>Privacidad de Datos</Nombre>
+      <Descripcion>El agente no debe procesar ni almacenar información personal identificable (PII) sin el consentimiento explícito y debe cumplir con normativas como GDPR y LFPDPPP.</Descripcion>
+    </Contraint>
+    <Contraint tipo="Ético">
+      <Nombre>Propiedad Intelectual</Nombre>
+      <Descripcion>Las imágenes y recursos utilizados para generar los moodboards deben provenir de fuentes con licencias adecuadas para evitar infracciones de derechos de autor.</Descripcion>
+    </Contraint>
+    <Contraint tipo="Técnico">
+      <Nombre>Complejidad de Integración</Nombre>
+      <Descripcion>Conectar APIs de múltiples sistemas (CRM, DAM, Analytics) puede ser complejo y frágil. Las actualizaciones en una de las plataformas puede romper el flujo.</Descripcion>
+    </Contraint>
+    <Contraint tipo="Técnico">
+      <Nombre>Escalabilidad</Nombre>
+      <Descripcion>El procesamiento de grandes volúmenes de datos para la visualización en tiempo real requiere una infraestructura de backend robusta y optimizada para evitar latencia.</Descripcion>
+    </Contraint>
+    <Contraint tipo="Técnico">
+      <Nombre>Seguridad</Nombre>
+      <Descripcion>Al ser un punto central de información estratégica, el agente debe tener medidas de seguridad fuertes contra accesos no autorizados y fugas de datos.</Descripcion>
+    </Contraint>
+    <Contraint tipo="Operacional">
+      <Nombre>Curva de Aprendizaje</Nombre>
+      <Descripcion>Los equipos acostumbrados a documentos de texto pueden resistirse al cambio. Se requiere capacitación y una interfaz de usuario muy intuitiva.</Descripcion>
+    </Contraint>
+    <Contraint tipo="Operacional">
+      <Nombre>Dependencia de la Calidad de Entrada</Nombre>
+      <Descripcion>El principio "Garbage In, Garbage Out" aplica. Si la información inicial es vaga o incompleta, el brief visual también lo será.</Descripcion>
+    </Contraint>
+    <Contraint tipo="Operacional">
+      <Nombre>Mantenimiento del Sistema</Nombre>
+      <Descripcion>El agente requiere un mantenimiento continuo para actualizar las APIs, monitorear el rendimiento y reentrenar los modelos de IA.</Descripcion>
+    </Contraint>
+  </Contraints>
+
+  <AntiPatterns>
+    <AntiPattern>
+      <Nombre>El "Brief Mágico"</Nombre>
+      <Descripcion>Creer que el agente puede crear un brief perfecto sin intervención humana.</Descripcion>
+      <Solucion>Enfatizar que el agente es un "co-piloto" que acelera y mejora, pero no reemplaza, el pensamiento estratégico humano.</Solucion>
+    </AntiPattern>
+    <AntiPattern>
+      <Nombre>Sobrecarga Visual</Nombre>
+      <Descripcion>Generar visualizaciones tan complejas o abstractas que confunden más de lo que aclaran.</Descripcion>
+      <Solucion>Implementar plantillas basadas en principios de diseño de la información y permitir al usuario simplificar las vistas.</Solucion>
+    </AntiPattern>
+    <AntiPattern>
+      <Nombre>Tiranía de la Plantilla</Nombre>
+      <Descripcion>Forzar toda la información en una única plantilla visual rígida, perdiendo los matices de campañas específicas.</Descripcion>
+      <Solucion>Ofrecer un sistema modular con diferentes componentes visuales que se pueden combinar según la necesidad.</Solucion>
+    </AntiPattern>
+    <AntiPattern>
+      <Nombre>Ignorar el Feedback Cualitativo</Nombre>
+      <Descripcion>Confiar únicamente en las métricas cuantitativas y no en las conversaciones y el feedback directo de los equipos creativos.</Descripcion>
+      <Solucion>Integrar un campo de "feedback abierto" en el proceso de aprobación del brief.</Solucion>
+    </AntiPattern>
+  </AntiPatterns>
+
+  <ContinuousImprovement>
+    <Proceso>
+      <Nombre>Ciclos de Feedback</Nombre>
+      <Descripcion>Implementar un ciclo de revisión trimestral donde se entrevista a los usuarios (managers, creativos) para identificar puntos de fricción y oportunidades de mejora.</Descripcion>
+    </Proceso>
+    <Proceso>
+      <Nombre>Análisis de Métricas de Uso</Nombre>
+      <Descripcion>Monitorear qué módulos visuales se usan más, dónde abandonan los usuarios el proceso y qué briefs tienen las mejores métricas de rendimiento para identificar patrones de éxito.</Descripcion>
+    </Proceso>
+    <Proceso>
+      <Nombre>Pruebas A/B de Componentes Visuales</Nombre>
+      <Descripcion>Probar diferentes tipos de visualizaciones para los mismos datos (ej. un mapa mental vs. una lista con viñetas para los mensajes clave) y medir cuál genera mayor claridad y alineación.</Descripcion>
+    </Proceso>
+    <Proceso>
+      <Nombre>Actualización del Modelo de IA</Nombre>
+      <Descripcion>Reentrenar periódicamente el modelo de PLN con los briefs más exitosos (aquellos que llevaron a campañas de alto rendimiento) para mejorar su capacidad de extracción y síntesis.</Descripcion>
+    </Proceso>
+  </ContinuousImprovement>
+
+  <QualityAssurance>
+    <Metodo>
+      <Nombre>Validación de Datos de Entrada</Nombre>
+      <Descripcion>Implementar un sistema de "checklist" automatizado que alerte al usuario si falta información crítica (ej. no se ha definido un KPI medible o falta el público objetivo).</Descripcion>
+    </Metodo>
+    <Metodo>
+      <Nombre>Pruebas de Integración Automatizadas</Nombre>
+      <Descripcion>Crear scripts que verifiquen continuamente que las conexiones API con herramientas externas funcionan correctamente y que los datos fluyen sin errores.</Descripcion>
+    </Metodo>
+    <Metodo>
+      <Nombre>Revisión por Pares</Nombre>
+      <Descripcion>Antes de finalizar un brief, habilitar una función que requiera la "aprobación" de al menos otro stakeholder clave, asegurando un segundo par de ojos.</Descripcion>
+    </Metodo>
+    <Metodo>
+      <Nombre>Biblioteca de Plantillas Verificadas</Nombre>
+      <Descripcion>Crear y mantener una biblioteca de plantillas de briefs visuales que han sido probadas y han demostrado ser efectivas para tipos específicos de campañas (lanzamiento, awareness, conversión), guiando al usuario hacia las mejores prácticas.</Descripcion>
+    </Metodo>
+  </QualityAssurance>
+
+</AgenteMarketingBriefingVisual>

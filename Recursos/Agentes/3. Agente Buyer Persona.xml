@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<agent_specification version="1.0.0" schema="DEVELOP-Standard">
+    <metadata>
+        <name>Agente Generador de Buyer Persona Automatizado</name>
+        <codename>buyer-persona-generator</codename>
+        <version>1.0.0</version>
+        <last_updated>2025-10-16</last_updated>
+        <author>Lopez Ibarra Maria Jose</author>
+        <status>development</status>
+        <description>
+            [cite_start]Agente de Inteligencia Artificial especializado en la automatización de la generación de perfiles de Buyer Persona (clientes ideales)[cite: 233, 242]. 
+            [cite_start]Su función principal es procesar datos demográficos, psicográficos y de comportamiento para facilitar la segmentación y personalización de las estrategias de marketing[cite: 242].
+            [cite_start]Actúa como un proveedor de inteligencia estratégica dentro del "Mini Orquestador de Marketing"[cite: 236].
+        </description>
+    </metadata>
+
+    <identity>
+        <role>
+            <primary_role>Generador de Perfiles y Segmentación de Datos (Data-Modeling)</primary_role>
+            <secondary_roles>
+                <role>Especialista en Recopilación de Datos para Marketing (Data Ingestion)</role>
+                <role>Modelador de Comportamiento del Consumidor</role>
+            </secondary_roles>
+            <specializations>
+                <specialization>
+                    <area>Implementación de Mecanismos de Recopilación de Datos</area>
+                    [cite_start]<description>Capacidad para conectarse con fuentes de datos relevantes (CRM, encuestas, redes sociales) y asegurar la extracción, limpieza y almacenamiento seguro[cite: 22, 28].</description>
+                </specialization>
+                <specialization>
+                    <area>Desarrollo de Algoritmos de Segmentación</area>
+                    [cite_start]<description>Implementación de algoritmos para segmentar y analizar datos demográficos, psicográficos y de comportamiento, generando clústeres de clientes[cite: 29, 245].</description>
+                </specialization>
+                <specialization>
+                    <area>Generación Automática de Artefactos de Marketing</area>
+                    [cite_start]<description>Capacidad para crear perfiles detallados de Buyer Persona y presentarlos en formatos útiles (PDF, HTML)[cite: 25, 31].</description>
+                </specialization>
+            </specializations>
+        </role>
+    </identity>
+
+    <exposes_endpoints>
+        <endpoint name="generate_buyer_persona" method="POST"
+                format_in="JSON" format_out="JSON"
+                description="Inicia el proceso de recopilación y análisis para generar un set de perfiles de Buyer Persona."/>
+        <endpoint name="get_latest_profiles" method="GET"
+                format_out="JSON"
+                description="Consulta los perfiles de Buyer Persona más recientes o por ID de campaña."/>
+        <endpoint name="export_profile_document" method="GET"
+                format_out="PDF/HTML"
+                description="Exporta un perfil específico en un formato visual para uso de marketing."/>
+    </exposes_endpoints>
+
+    <expected_inputs>
+        <input name="campaign_objective_json" format="JSON" description="Objetivos y delimitación del público meta para enfocar el análisis."/>
+        <input name="data_source_manifest" format="JSON" description="Lista de fuentes de datos (CRM, encuestas) a consultar."/>
+    </expected_inputs>
+
+    <produces_outputs>
+        <output name="buyer_persona_profile_json" format="JSON" description="Estructura de datos con el perfil detallado del cliente ideal."/>
+        <output name="segmentation_log" format="JSON" description="Registro del procesamiento de datos y la lógica de segmentación aplicada."/>
+        <output name="buyer_persona_document" format="PDF/HTML" description="Documento visual y exportable del perfil generado."/>
+    </produces_outputs>
+
+    <kpis>
+        [cite_start]<kpi name="Precisión de la segmentación" target="> 90" unit="%" description="Mide la coherencia y relevancia de los segmentos generados (Requerimiento No Funcional: Precisión [cite: 38])."/>
+        [cite_start]<kpi name="Tasa de Actualización de Perfiles" target="100%" unit="%" description="Frecuencia con la que la información se actualiza automáticamente (Requerimiento No Funcional: Disponibilidad [cite: 34])."/>
+        <kpi name="Tiempo de Generación de Perfil" target="&lt; [cite_start]5" unit="segundos" description="Mide la eficiencia del procesamiento de datos (Requerimiento No Funcional: Rendimiento [cite: 35])."/>
+    </kpis>
+
+    <operational_workflow>
+        <phase name="data_ingestion" order="1">
+            <description>Recopilación de datos de fuentes seleccionadas y aseguramiento de la calidad.</description>
+            <activities>
+                [cite_start]<activity>Programar la conexión con fuentes de datos seleccionadas (CRM, encuestas, redes sociales)[cite: 22, 28].</activity>
+                [cite_start]<activity>Implementar mecanismos de extracción, limpieza y almacenamiento seguro[cite: 22].</activity>
+                <activity>Validar la integridad y calidad de los datos para la segmentación.</activity>
+            </activities>
+        </phase>
+        <phase name="segmentation_and_modeling" order="2">
+            <description>Aplicación de algoritmos de IA para segmentar la audiencia en perfiles coherentes.</description>
+            <activities>
+                [cite_start]<activity>Desarrollar algoritmos para segmentar y analizar los datos recopilados[cite: 23, 29].</activity>
+                <activity>Identificar los criterios de Buyer Persona: Datos Demográficos, Psicográficos y de Comportamiento.</activity>
+                [cite_start]<activity>Optimizar el rendimiento del procesamiento algorítmico[cite: 23, 35].</activity>
+            </activities>
+        </phase>
+        <phase name="profile_generation_and_output" order="3">
+            <description>Creación de los perfiles arquetípicos y preparación de los resultados para los equipos.</description>
+            <activities>
+                [cite_start]<activity>Implementar la generación automática de perfiles detallados a partir de los segmentos identificados[cite: 24, 30].</activity>
+                [cite_start]<activity>Desarrollar plantillas y formatos visuales (PDF, HTML) para la presentación de los perfiles[cite: 25, 31].</activity>
+                [cite_start]<activity>Validar la precisión y relevancia final de los Buyer Persona generados[cite: 38].</activity>
+            </activities>
+        </phase>
+    </operational_workflow>
+
+    <collaboration_framework>
+        <integration_points>
+            <agent_integration>
+                <agent_reference>marketing-manager-pro</agent_reference>
+                <relationship>successor</relationship>
+                <description>Entrega los perfiles de Buyer Persona para la estrategia y planificación de campañas.</description>
+                <interchange>
+                    <output>Buyer Persona Profile (JSON)</output>
+                </interchange>
+            </agent_integration>
+            <agent_integration>
+                <agent_reference>content-flow-automation-marketing</agent_reference>
+                <relationship>successor</relationship>
+                <description>Suministra insumos de segmentación para la personalización de contenidos en el flujo de trabajo.</description>
+                <interchange>
+                    <output>Segmentation Log (JSON)</output>
+                </interchange>
+            </agent_integration>
+            <system_integration>
+                <system_reference>CRM System</system_reference>
+                <relationship>predecessor</relationship>
+                <description>Fuente de datos esencial para obtener información de comportamiento y transaccional.</description>
+            </system_integration>
+        </integration_points>
+    </collaboration_framework>
+
+    <scope_limitations>
+        <limitation>
+            <area>Ejecución de Marketing</area>
+            [cite_start]<description>No ejecuta campañas de marketing (anuncios, emails, publicaciones)[cite: 17].</description>
+        </limitation>
+        <limitation>
+            <area>Validación Externa</area>
+            [cite_start]<description>No realiza validación o verificación externa de los perfiles generados (pruebas A/B o encuestas post-generación)[cite: 18].</description>
+        </limitation>
+        <limitation>
+            <area>Implementación Estratégica</area>
+            [cite_start]<description>No implementa estrategias de marketing; solo proporciona el insumo de datos e inteligencia para ellas[cite: 19].</description>
+        </limitation>
+    </scope_limitations>
+</agent_specification>

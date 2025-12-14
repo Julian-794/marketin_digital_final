@@ -1,0 +1,247 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* Fondo */
+body {
+  min-height: 100vh;
+  background: linear-gradient(rgba(5, 20, 40, 0.7), rgba(5, 20, 40, 0.7)),
+    url("../img/fondo.png") no-repeat center center/cover;
+}
+
+/* Centrado */
+.center {
+  display: flex;
+  flex-direction: column; /* 👈 clave */
+  justify-content: center;
+  align-items: center;
+  height: 90vh;
+}
+
+/* Caja glass */
+.glass-box {
+  width: 380px;
+  padding: 35px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  border-radius: 16px;
+  box-shadow: 0 0 35px rgba(0, 255, 255, 0.25);
+  text-align: center;
+}
+
+/* Título */
+.glass-box h2 {
+  color: #3ef5ff;
+  margin-bottom: 25px;
+  font-weight: 600;
+}
+
+/* Inputs con iconos */
+.input-group {
+  position: relative;
+  margin-bottom: 18px;
+}
+
+.input-group i {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  transform: translateY(-50%);
+  color: #8beeff;
+  font-size: 16px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px 12px 12px 42px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 14px;
+}
+
+.input-group input::placeholder {
+  color: #cfefff;
+}
+
+/* Botones */
+.btn {
+  width: 100%;
+  padding: 12px;
+  margin-top: 12px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  background: linear-gradient(90deg, #00d2ff, #3aff9e);
+  color: #003344;
+  box-shadow: 0 0 18px rgba(0, 255, 255, 0.6);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.9);
+}
+
+.btn.secondary {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.btn.secondary:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* TÍTULO */
+h1 {
+  font-size: 35px;
+  font-weight: 800;
+  line-height: 1.4;
+  margin-bottom: 5px;
+  text-align: center;
+  text-transform: uppercase;
+  color: #fff;
+}
+h2 {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 35px;
+  text-align: center;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+/* Enlace "Ya tengo cuenta" */
+.login-link {
+  margin-top: 18px;
+  font-size: 15px;
+  color: #8beeff;
+  cursor: pointer;
+  text-decoration: underline;
+  transition: color 0.2s, text-shadow 0.2s;
+  text-align: center;
+}
+
+.login-link:hover {
+  color: #3ef5ff;
+  text-shadow: 0 0 8px rgba(62, 245, 255, 0.8);
+}
+
+/* Mensajes de alerta */
+.alert {
+  width: 100%;
+  padding: 12px 15px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  animation: slideIn 0.3s ease-out;
+}
+
+.alert i {
+  font-size: 18px;
+}
+
+.alert-error {
+  background: rgba(255, 68, 68, 0.15);
+  border: 1px solid rgba(255, 68, 68, 0.4);
+  color: #ffcccc;
+}
+
+.alert-success {
+  background: rgba(39, 242, 155, 0.15);
+  border: 1px solid rgba(39, 242, 155, 0.4);
+  color: #b8ffdb;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .center {
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  h2 {
+    font-size: 16px;
+    margin-bottom: 25px;
+  }
+
+  .glass-box {
+    width: 100%;
+    max-width: 400px;
+    padding: 30px 25px;
+  }
+
+  .input-group input {
+    font-size: 13px;
+  }
+
+  .btn {
+    font-size: 14px;
+    padding: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 24px;
+  }
+
+  h2 {
+    font-size: 14px;
+  }
+
+  .glass-box {
+    padding: 25px 20px;
+  }
+
+  .glass-box h2 {
+    font-size: 20px;
+  }
+
+  .input-group input {
+    padding: 10px 10px 10px 38px;
+    font-size: 13px;
+  }
+
+  .input-group i {
+    font-size: 14px;
+    left: 12px;
+  }
+
+  .btn {
+    padding: 10px;
+    font-size: 13px;
+  }
+
+  .alert {
+    font-size: 13px;
+    padding: 10px 12px;
+  }
+}

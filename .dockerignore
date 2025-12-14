@@ -1,0 +1,58 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+*~
+
+# Node modules (si los hay)
+node_modules
+npm-debug.log
+
+# Composer
+/vendor
+
+# Logs
+*.log
+logs/
+
+# Archivos temporales
+*.tmp
+*.temp
+*.cache
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Docker
+docker-compose.override.yml
+.dockerignore
+Dockerfile
+
+# CI/CD
+Jenkinsfile
+.jenkins
+
+# Documentación
+README.md
+docs/
+*.md
+
+# Tests
+tests/
+phpunit.xml
+
+# Recursos generados (se crean en runtime)
+Recursos/Entregables/*
+!Recursos/Entregables/.gitkeep
+
+# Configuración local
+.env.local
+config.local.php

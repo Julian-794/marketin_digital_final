@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Chatbot - Marketing IA</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/estilos2.css" />
+  </head>
+
+  <body>
+    <div class="app-container-chat">
+      <h1>🤖 Chatbot de Campañas</h1>
+      <div class="chat-window" id="chatWindow"></div>
+      <div class="input-area" id="inputArea"></div>
+    </div>
+
+    <script>
+      /* --- preguntas --- */
+      const preguntas = [
+        "1. Nombre de tu campaña:",
+        "2. Objetivo principal de tu campaña:",
+        "3. ¿Qué producto o servicio quieres promocionar?",
+        "4. ¿A qué público geográfico va dirigido?",
+        "5. ¿A qué público demográfico va dirigido?",
+        "6. ¿Cuánto estás dispuesto a invertir en tu campaña? (0–100)",
+        "7. ¿Qué canales de difusión prefieres? (puedes seleccionar varios)",
+        "8. ¿Qué problemas resuelve tu producto o servicio?",
+        "9. ¿Cuál es el mensaje central clave que quieres transmitir?",
+      ];
+
+      let idx = 0;
+      let respuestas = {};
+
+      const chatWindow = document.getElementById("chatWindow");
+      const inputArea = document.getElementById("inputArea");
+
+      /* mostrar mensajes */
+      function appendBot(text) {
+        const div = document.createElement("div");
+        div.className = "message bot";
+        div.innerHTML = text;
+        chatWindow.appendChild(div);
+        chatWindow.scrollTop = chatWindow.scrollHeight;
+      }
+
+      function appendUser(text) {
+        const div = document.createElement("div");
+        div.className = "message user";
+        div.textContent = text;
+        chatWindow.appendChild(div);
+        chatWindow.scrollTop = chatWindow.scrollHeight;
+      }
+
+      /* flujo general */
+      function showQuestion() {
+        // ❗ PREGUNTA 7: NO MOSTRAR INPUT
+        if (idx === 6) {
+          showMultiSelect();
+          return;
+        }
+
+        // ❗ PREGUNTA 6: SLIDER DE PRESUPUESTO
+        if (idx === 5) {
+          showSlider();
+          return;
+        }
+
+        // Preguntas normales
+        inputArea.innerHTML = `
+        <input type="text" id="inputText" placeholder="Escribe tu respuesta...">
+        <button class="btn" id="sendBtn"><i class="fa-solid fa-paper-plane"></i> Enviar</button>
+    `;
+
+        appendBot(preguntas[idx]);
+
+        const it = document.getElementById("inputText");
+        const sb = document.getElementById("sendBtn");
+
+        it.focus();
+        sb.onclick = sendAnswer;
+        it.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") sendAnswer();
+        });
+      }
+
+      /* enviar respuesta */
+      function sendAnswer() {
+        const it = document.getElementById("inputText");
+        if (!it) return; // no aplica para pregunta 7
+
+        const val = it.value.trim();
+        if (val === "") {
+          alert("Escribe una respuesta.");
+          return;
+        }
+
+        appendUser(val);
+        respuestas["pregunta" + (idx + 1)] = val;
+
+        idx++;
+        idx < preguntas.length ? showQuestion() : finalizeChat();
+      }
+
+      /* slider pregunta 6 */
+      function showSlider() {
+        appendBot(preguntas[idx]);
+
+        inputArea.innerHTML = `
+        <div class="slider-container">
+            <input type="range" id="range" min="0" max="100" value="50">
+            <div id="rVal">50</div>
+        </div>
+        <button class="btn" id="slSend"><i class="fa-solid fa-paper-plane"></i> Enviar</button>
+    `;
+
+        const r = document.getElementById("range");
+        const rv = document.getElementById("rVal");
+        r.oninput = () => (rv.textContent = r.value);
+
+        document.getElementById("slSend").onclick = () => {
+          appendUser(r.value);
+          respuestas.pregunta6 = r.value;
+          idx++;
+          showQuestion();
+        };
+      }
+
+      /* ❗ PREGUNTA 7 — SIN INPUT, SOLO OPCIONES */
+      function showMultiSelect() {
+        appendBot(preguntas[idx]);
+
+        inputArea.innerHTML = `
+        <div class="canal-box">
+            <div class="canal-category">
+                <label><strong>Redes Sociales</strong></label>
+                <div class="canal-options">
+                    <label><input type="checkbox" class="canal" value="Facebook"><span>Facebook</span></label>
+                    <label><input type="checkbox" class="canal" value="Instagram"><span>Instagram</span></label>
+                    <label><input type="checkbox" class="canal" value="TikTok"><span>TikTok</span></label>
+                    <label><input type="checkbox" class="canal" value="Twitter"><span>Twitter</span></label>
+                    <label><input type="checkbox" class="canal" value="LinkedIn"><span>LinkedIn</span></label>
+                    <label><input type="checkbox" class="canal" value="YouTube"><span>YouTube</span></label>
+                </div>
+            </div>
+
+            <div class="canal-category">
+                <label><strong>Medios Físicos</strong></label>
+                <div class="canal-options">
+                    <label><input type="checkbox" class="canal" value="Folletos"><span>Folletos</span></label>
+                    <label><input type="checkbox" class="canal" value="Trípticos"><span>Trípticos</span></label>
+                    <label><input type="checkbox" class="canal" value="Vallas"><span>Vallas</span></label>
+                    <label><input type="checkbox" class="canal" value="Volantes"><span>Volantes</span></label>
+                </div>
+            </div>
+
+            <div class="canal-category">
+                <label><strong>Contenido Digital</strong></label>
+                <div class="canal-options">
+                    <label><input type="checkbox" class="canal" value="Videos"><span>Videos</span></label>
+                    <label><input type="checkbox" class="canal" value="Imágenes"><span>Imágenes</span></label>
+                    <label><input type="checkbox" class="canal" value="Reels"><span>Reels</span></label>
+                    <label><input type="checkbox" class="canal" value="Stories"><span>Stories</span></label>
+                    <label><input type="checkbox" class="canal" value="Blogs"><span>Blogs</span></label>
+                    <label><input type="checkbox" class="canal" value="Podcasts"><span>Podcasts</span></label>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn" id="msSend"><i class="fa-solid fa-paper-plane"></i> Enviar</button>
+    `;
+
+        // Auto-scroll al final del chat para ver la última pregunta
+        chatWindow.scrollTop = chatWindow.scrollHeight;
+
+        document.getElementById("msSend").onclick = () => {
+          const seleccionados = [
+            ...document.querySelectorAll(".canal:checked"),
+          ].map((c) => c.value);
+
+          if (seleccionados.length === 0) {
+            alert("Selecciona al menos una opción.");
+            return;
+          }
+
+          appendUser(seleccionados.join(", "));
+          respuestas.pregunta7 = seleccionados;
+
+          idx++;
+          showQuestion();
+        };
+      }
+
+      /* FINALIZAR */
+      function finalizeChat() {
+        appendBot(
+          "🎉 ¡Perfecto! Ya terminamos. Puedes generar tu estrategia o volver al panel."
+        );
+
+        inputArea.innerHTML = `
+        <button class="btn btn-green" id="gen"><i class="fa-solid fa-rocket"></i> Generar estrategia</button>
+        <button class="btn btn-blue" onclick="location.href='panel.php'"><i class="fa-solid fa-arrow-left"></i> Volver al panel</button>
+    `;
+
+        document.getElementById("gen").onclick = generateStrategy;
+      }
+
+      /* generar estrategia */
+      async function generateStrategy() {
+        // Limpiar localStorage antes de guardar nueva estrategia
+        localStorage.clear();
+
+        const r = respuestas;
+
+        // Guardar todas las respuestas para uso posterior
+        localStorage.setItem("campana_respuestas", JSON.stringify(r));
+
+        // Deshabilitar botón y mostrar estado de carga
+        const btnGenerar = document.getElementById("gen");
+        btnGenerar.disabled = true;
+        btnGenerar.innerHTML =
+          '<i class="fa-solid fa-spinner fa-spin"></i> Guardando campaña...';
+
+        try {
+          // PASO 1: Guardar campaña en la base de datos
+          const campaniaPayload = {
+            action: "crear",
+            nombre: r.pregunta1,
+            descripcion: `Producto/Servicio: ${r.pregunta3}`,
+            objetivo_principal: r.pregunta2,
+          };
+
+          const campaniaResponse = await fetch(
+            "controlador/campania_controller.php",
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(campaniaPayload),
+            }
+          );
+
+          const campaniaData = await campaniaResponse.json();
+
+          if (campaniaData.status !== "success") {
+            throw new Error(
+              campaniaData.message || "Error al guardar la campaña"
+            );
+          }
+
+          const idCampania = campaniaData.data.id_campania;
+
+          // Guardar ID de campaña en localStorage para usar en estrategia.html
+          localStorage.setItem("id_campania_actual", idCampania);
+
+          appendBot(`✅ Campaña guardada con ID: ${idCampania}`);
+
+          // PASO 2: Generar informe con IA
+          btnGenerar.innerHTML =
+            '<i class="fa-solid fa-spinner fa-spin"></i> Generando informe con IA...';
+
+          // Cargar template opcional
+          let templateContent = "";
+          try {
+            const resp = await fetch(
+              "Recursos/Templates/Entregable_prueba.xml"
+            );
+            if (resp.ok) templateContent = await resp.text();
+          } catch (e) {
+            console.warn("No se cargó template, usando default");
+          }
+
+          // Preparar payload para la IA
+          const payload = {
+            agent: "Director de Estrategia Digital",
+            template: templateContent,
+            chatbot_data: r,
+          };
+
+          // Enviar solicitud a la IA
+          const response = await fetch("controlador/ia_controller.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+
+          const data = await response.json();
+
+          if (data.status === "success") {
+            const informeGenerado = data.data;
+
+            // Guardar el informe en localStorage para usar en estrategia.html
+            localStorage.setItem("informe_ia_generado", informeGenerado);
+
+            // Mostrar mensaje de éxito
+            appendBot("✅ ¡Informe generado exitosamente!");
+            appendBot("📄 Redirigiendo a la página de estrategia...");
+
+            // Redirigir a estrategia.html después de un momento
+            setTimeout(() => {
+              location.href = "estrategia.html";
+            }, 2000);
+          } else {
+            throw new Error(data.message || "Error desconocido");
+          }
+        } catch (error) {
+          appendBot("❌ Error: " + error.message);
+          btnGenerar.disabled = false;
+          btnGenerar.innerHTML =
+            '<i class="fa-solid fa-rocket"></i> Generar estrategia';
+        }
+      }
+
+      /* iniciar conversación */
+      setTimeout(() => {
+        appendBot(
+          "👋 Hola, soy tu asistente virtual. Vamos a generar tu briefing."
+        );
+        setTimeout(showQuestion, 700);
+      }, 300);
+    </script>
+  </body>
+</html>

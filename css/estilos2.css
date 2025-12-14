@@ -1,0 +1,764 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(rgba(10, 40, 70, 0.75), rgba(10, 40, 70, 0.75)),
+    url("../img/fondo.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+}
+
+.app-container h1 {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.4;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+/* TÍTULO */
+.app-container h1 {
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+/* AVATAR */
+.avatar {
+  width: 150px;
+  height: 150px;
+  margin: 0 auto 30px;
+  border-radius: 50%;
+  background: #5ab2a7;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.avatar img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  justify-content: center;
+}
+
+/* BOTONES */
+.buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* centra los botones */
+  gap: 15px;
+}
+
+.btn {
+  width: 100%; /* antes ocupaban casi todo */
+  max-width: 300px; /* límite para que no se vean grandes */
+  padding: 16px;
+  font-size: 17px;
+  font-weight: 700;
+  border-radius: 5px;
+  color: #fff;
+  border: none;
+  color: white;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* COLORES */
+.btn-blue {
+  background: linear-gradient(90deg, #4facfe, #00c6ff);
+}
+
+.btn-green {
+  background: linear-gradient(90deg, #43e97b, #31d8b9);
+}
+
+.btn-yellow {
+  background: linear-gradient(90deg, #fbc531, #f5a623);
+}
+
+.btn-red {
+  background: linear-gradient(90deg, #ff6b6b, #ee5253);
+}
+
+/* ESTILOS PARA ESTRATEGIA.HTML */
+.app-container h2 {
+  color: #00eaff;
+  margin-bottom: 10px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.app-container section {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(0, 212, 255, 0.1);
+}
+
+.app-container section p {
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+.app-container .img-sugerida {
+  width: 100%;
+  border-radius: 10px;
+  margin: 15px 0;
+  box-shadow: 0 4px 10px rgba(0, 212, 255, 0.2);
+}
+
+.app-container .color-box {
+  width: 80px;
+  height: 80px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* ESTILOS CHATBOT */
+.app-container-chat {
+  width: 90%; /* Ajusta el ancho según sea necesario */
+  max-width: 820px; /* Ancho máximo igual al chat-wrap original */
+  height: 90vh; /* Altura de la ventana */
+  max-height: 650px; /* Altura máxima igual al chat-wrap original */
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(20px);
+  padding: 30px;
+  border-radius: 22px;
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  box-shadow: 0 0 35px rgba(0, 212, 255, 0.22),
+    inset 0 0 18px rgba(0, 212, 255, 0.15);
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-window {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 10px;
+  margin-bottom: 15px;
+  height: 100%;
+}
+
+/* Scrollbar transparente para chat-window */
+.chat-window::-webkit-scrollbar {
+  width: 8px;
+}
+
+.chat-window::-webkit-scrollbar-track {
+  background: transparent; /* Fondo transparente */
+}
+
+.chat-window::-webkit-scrollbar-thumb {
+  background: rgba(0, 234, 255, 0.3);
+  border-radius: 10px;
+}
+
+.chat-window::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 234, 255, 0.5);
+}
+
+.message.bot {
+  background: rgba(0, 198, 255, 0.15);
+  border-left: 3px solid #00eaff;
+  padding: 10px 14px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  color: #dff6ff;
+}
+
+.message.user {
+  background: rgba(39, 242, 155, 0.18);
+  border-right: 3px solid #00ffa6;
+  padding: 10px 14px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  text-align: right;
+  color: #eaffef;
+}
+
+.input-area {
+  display: flex;
+  gap: 8px;
+  width: 100%; /* Ocupar todo el ancho disponible */
+  justify-content: center; /* Centrar contenido horizontalmente */
+  flex-wrap: wrap; /* Permitir que los botones se envuelvan en pantallas pequeñas */
+}
+
+.input-area input {
+  flex: 1;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(0, 212, 255, 0.25);
+  color: #fff;
+  font-size: 15px;
+  height: 50px;
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.12);
+}
+
+.input-area input:focus {
+  background: rgba(0, 212, 255, 0.18);
+  border: 1px solid #00eaff;
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.45);
+}
+
+#sendBtn,
+#slSend,
+#msSend {
+  padding: 10px 14px;
+  width: auto;
+  min-width: 85px;
+  background: linear-gradient(
+    90deg,
+    #00eaff,
+    #00ffa6
+  ); /* Usar colores del tema */
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Botón de enviar cuando hay canal-box - misma altura total que canal-box */
+#msSend {
+  height: calc(
+    400px + 36px
+  ); /* 400px min-height + 18px padding top + 18px padding bottom */
+  min-height: calc(400px + 36px);
+  margin-bottom: 10px; /* Mismo margin que canal-box */
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* En móvil, el botón debe tener altura normal */
+@media (max-width: 768px) {
+  #msSend {
+    height: 50px;
+    min-height: 50px;
+  }
+
+  .canal-box {
+    min-height: auto; /* Permitir que se ajuste al contenido en móvil */
+  }
+}
+
+.canal-box {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 18px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  max-height: none; /* Permitir que crezca */
+  min-height: 400px; /* Altura mínima para rellenar espacio */
+  overflow-y: auto;
+  width: 100%; /* Ocupar todo el ancho del input-area */
+  flex: 1; /* Expandir para llenar espacio disponible */
+}
+
+/* Contenedor de categoría */
+.canal-category {
+  margin-bottom: 12px; /* Reducido de 15px */
+}
+
+.canal-category:last-child {
+  margin-bottom: 0;
+}
+
+/* Título de categoría */
+.canal-box label strong {
+  color: #00eaff;
+  font-weight: 600;
+  font-size: 15px;
+  display: block;
+  width: 100%;
+  border-bottom: 1px solid rgba(0, 234, 255, 0.3);
+  padding-bottom: 6px;
+  margin-bottom: 10px;
+}
+
+/* Grid de opciones - 3 columnas en desktop, 2 en tablet, 1 en móvil */
+.canal-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px; /* Reducido de 8px */
+}
+
+.canal-box label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 6px 8px; /* Reducido de 8px 10px */
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  background: transparent; /* Sin fondo */
+  border: none; /* Sin borde */
+}
+
+.canal-box label:hover {
+  background: rgba(0, 234, 255, 0.08); /* Hover más sutil */
+  transform: none; /* Sin elevación */
+}
+
+.canal-box label input[type="checkbox"] {
+  cursor: pointer;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.canal-box label input[type="checkbox"]:checked + span {
+  color: #00eaff;
+  font-weight: 600;
+}
+
+.canal-box br {
+  display: none;
+}
+
+/* Scrollbar personalizado para canal-box */
+.canal-box::-webkit-scrollbar {
+  width: 6px;
+}
+
+.canal-box::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}
+
+.canal-box::-webkit-scrollbar-thumb {
+  background: rgba(0, 234, 255, 0.3);
+  border-radius: 10px;
+}
+
+.canal-box::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 234, 255, 0.5);
+}
+
+/* Responsive para canal-options */
+@media (max-width: 768px) {
+  .canal-options {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .canal-options {
+    grid-template-columns: 1fr;
+  }
+
+  .canal-box {
+    padding: 15px;
+  }
+}
+
+/* Estilos para el slider */
+input[type="range"] {
+  width: 100%;
+  -webkit-appearance: none;
+  height: 8px;
+  background: rgba(0, 212, 255, 0.25);
+  border-radius: 5px;
+  outline: none;
+  margin-bottom: 10px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #00eaff;
+  cursor: pointer;
+  box-shadow: 0 0 5px rgba(0, 212, 255, 0.5);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #00eaff;
+  cursor: pointer;
+  box-shadow: 0 0 5px rgba(0, 212, 255, 0.5);
+}
+
+/* Contenedor del slider - compacto y horizontal */
+.slider.app-container {
+  width: 95%;
+  max-width: 1600px; /* Aumentado de 900px para mejor visibilidad */
+  margin: 40px auto;
+  padding: 35px;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 18px;
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(0, 212, 255, 0.25);
+  box-shadow: 0 0 25px rgba(0, 212, 255, 0.25);
+  display: flex;
+  flex-direction: column;
+}
+.slider-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(0, 212, 255, 0.25);
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.12);
+  height: 50px; /* Misma altura que input normal */
+}
+
+.slider-container input[type="range"] {
+  flex: 1;
+  margin: 0;
+  height: 8px;
+}
+
+.slider-container #rVal {
+  text-align: center;
+  font-size: 1.1em;
+  font-weight: bold;
+  color: #00eaff;
+  min-width: 40px;
+  margin: 0;
+}
+
+/* ESTILOS ESPECÍFICOS DE CAMPAÑA PRELIMINAR */
+.app-container textarea#estrategia {
+  width: 100%;
+  height: 250px;
+  resize: vertical; /* Permite redimensionar solo verticalmente */
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 212, 255, 0.25);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.1);
+}
+
+.app-container textarea#estrategia:focus {
+  outline: none;
+  border-color: #00eaff;
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+}
+
+/* ESTILOS PARA ANALIZAR RESULTADOS */
+.app-container .resultados-box {
+  background: rgba(
+    255,
+    255,
+    255,
+    0.07
+  ); /* Un poco más claro que las secciones normales */
+  padding: 25px;
+  border-radius: 18px;
+  border: 1px solid rgba(0, 212, 255, 0.25);
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.15);
+  margin-top: 25px;
+  margin-bottom: 25px;
+}
+
+.app-container .resultados-box h2 {
+  color: #00eaff;
+  margin-bottom: 15px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.app-container .resultados-box p {
+  margin-bottom: 8px;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+.app-container .resultados-box p b {
+  color: #00ffa6; /* Color para resaltar los resultados */
+}
+
+/* ========================================
+   RESPONSIVE DESIGN - MOBILE FIRST
+   ======================================== */
+
+/* Tablets y pantallas medianas (768px - 1024px) */
+@media (max-width: 1024px) {
+  .app-container {
+    width: 95%;
+    padding: 20px;
+  }
+
+  .app-container h1 {
+    font-size: 32px;
+  }
+
+  .buttons {
+    gap: 12px;
+  }
+
+  .btn {
+    max-width: 350px;
+    font-size: 16px;
+  }
+}
+
+/* Móviles grandes y tablets pequeñas (481px - 768px) */
+@media (max-width: 768px) {
+  body {
+    padding: 10px;
+  }
+
+  .app-container {
+    width: 100%;
+    padding: 15px;
+  }
+
+  .app-container h1 {
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+
+  .avatar {
+    width: 120px;
+    height: 120px;
+    margin-bottom: 25px;
+  }
+
+  .avatar img {
+    width: 120px;
+    height: 120px;
+  }
+
+  .buttons {
+    gap: 10px;
+    width: 100%;
+  }
+
+  .btn {
+    max-width: 100%;
+    padding: 14px;
+    font-size: 15px;
+  }
+
+  /* Chatbot responsive */
+  .app-container-chat {
+    width: 95%;
+    max-width: 100%;
+    height: 85vh;
+    padding: 20px;
+  }
+
+  .app-container-chat h1 {
+    font-size: 22px;
+    margin-bottom: 15px;
+  }
+
+  .chat-window {
+    margin-bottom: 12px;
+  }
+
+  .message.bot,
+  .message.user {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+
+  .input-area {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .input-area input {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+
+  #sendBtn,
+  #slSend,
+  #msSend {
+    width: 100%;
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  /* Canal box responsive */
+  .canal-box {
+    padding: 12px;
+    max-height: 300px;
+    overflow-y: auto;
+  }
+
+  .canal-box label {
+    font-size: 14px;
+    margin: 5px 0;
+  }
+
+  /* Secciones */
+  .app-container section {
+    padding: 15px;
+  }
+
+  .app-container h2 {
+    font-size: 20px;
+  }
+
+  .app-container .resultados-box {
+    padding: 18px;
+  }
+
+  .app-container textarea#estrategia {
+    height: 200px;
+    font-size: 14px;
+  }
+}
+
+/* Móviles pequeños (320px - 480px) */
+@media (max-width: 480px) {
+  .app-container h1 {
+    font-size: 20px;
+    line-height: 1.2;
+  }
+
+  .avatar {
+    width: 100px;
+    height: 100px;
+    margin-bottom: 20px;
+  }
+
+  .avatar img {
+    width: 100px;
+    height: 100px;
+  }
+
+  .btn {
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  .btn i {
+    font-size: 14px;
+  }
+
+  /* Chatbot móvil pequeño */
+  .app-container-chat {
+    width: 100%;
+    height: 90vh;
+    max-height: none;
+    padding: 15px;
+    border-radius: 15px;
+  }
+
+  .app-container-chat h1 {
+    font-size: 18px;
+  }
+
+  .message.bot,
+  .message.user {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+
+  .input-area input {
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+
+  #sendBtn,
+  #slSend,
+  #msSend {
+    padding: 10px;
+    font-size: 13px;
+    min-width: 70px;
+  }
+
+  .canal-box {
+    padding: 10px;
+    font-size: 13px;
+  }
+
+  .canal-box label {
+    font-size: 13px;
+  }
+
+  .app-container h2 {
+    font-size: 18px;
+  }
+
+  .app-container section {
+    padding: 12px;
+  }
+
+  .app-container .resultados-box {
+    padding: 15px;
+  }
+
+  .app-container .resultados-box h2 {
+    font-size: 20px;
+  }
+
+  .app-container textarea#estrategia {
+    height: 180px;
+    font-size: 13px;
+    padding: 12px;
+  }
+
+  .color-box {
+    width: 60px !important;
+    height: 60px !important;
+  }
+}
+
+/* Móviles muy pequeños (< 320px) */
+@media (max-width: 320px) {
+  .app-container h1 {
+    font-size: 18px;
+  }
+
+  .avatar {
+    width: 80px;
+    height: 80px;
+  }
+
+  .avatar img {
+    width: 80px;
+    height: 80px;
+  }
+
+  .btn {
+    padding: 10px;
+    font-size: 13px;
+  }
+
+  .app-container-chat {
+    padding: 12px;
+  }
+
+  .app-container-chat h1 {
+    font-size: 16px;
+  }
+}

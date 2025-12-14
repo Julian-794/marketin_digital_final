@@ -1,0 +1,49 @@
+<PropuestaMarketing>
+  <Instrucciones>
+    Genera una propuesta integral de marketing digital siguiendo ESTRICTAMENTE la estructura de secciones definida a continuación.
+    Si el usuario proporciona un "contexto creativo" (imágenes, colores, copy), DEBES integrarlo en las secciones correspondientes (Estrategia de Contenido y Creatividad).
+    Adapta el contenido a la complejidad del requisito: si es simple, sé conciso; si es complejo, detalla más.
+    NO incluyas saludos ni texto conversacional. Entrega SOLO el documento.
+  </Instrucciones>
+
+  <Seccion titulo="1. Resumen Ejecutivo">
+    [Resumen de alto nivel de la estrategia, objetivos y pilares fundamentales (ej: Educar, Inspirar, Activar)]
+  </Seccion>
+
+  <Seccion titulo="2. Análisis Estratégico">
+    <Item>Nombre de la Campaña</Item>
+    <Item>Producto/Servicio</Item>
+    <Item>Objetivo Principal</Item>
+    <Item>Problema que Resuelve</Item>
+    <Item>Mensaje Central Clave</Item>
+  </Seccion>
+
+  <Seccion titulo="3. Público Objetivo (Target Audience)">
+    [Definir segmentos principales (ej: Jóvenes, Adultos, Adultos Mayores) detallando para cada uno: Enfoque, Intereses y Canales Primarios]
+  </Seccion>
+
+  <Seccion titulo="4. Estrategia de Contenido y Creatividad">
+    <Item>Eslogan (Debe coincidir con el generado visualmente si existe)</Item>
+    <Item>Copy Publicitario Principal (Debe coincidir con el generado visualmente si existe)</Item>
+    <Item>Call to Action (CTA) (Debe coincidir con el generado visualmente si existe)</Item>
+    <Item>Paleta de Colores (Códigos HEX y justificación psicológica/estética)</Item>
+    <Item>Hashtags Oficiales (Principales y Secundarios)</Item>
+  </Seccion>
+
+  <Seccion titulo="5. Canales de Difusión y Tácticas de Ejecución">
+    <Subseccion>Canales Digitales (Detallar tácticas por red social: Facebook, Instagram, TikTok, etc.)</Subseccion>
+    <Subseccion>Canales Físicos (Folletos, eventos, puntos de venta, si aplica)</Subseccion>
+  </Seccion>
+
+  <Seccion titulo="6. Propuesta de Presupuesto">
+    [Monto Total Propuesto y desglose de la distribución del presupuesto (ej: % Pauta vs % Orgánico/Producción)]
+  </Seccion>
+
+  <Seccion titulo="7. Medición de Éxito (KPIs)">
+    [Lista de métricas clave para evaluar el rendimiento: Alcance, Engagement, CTR, Conversiones, etc.]
+  </Seccion>
+
+  <Seccion titulo="8. Conclusión y Próximos Pasos">
+    [Cierre persuasivo, resumen del potencial de la campaña y recomendación de siguientes acciones inmediatas]
+  </Seccion>
+</PropuestaMarketing>
