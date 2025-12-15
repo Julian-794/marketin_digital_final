@@ -1,8 +1,31 @@
 # Usar imagen oficial de PHP con Apache
 FROM php:8.2-apache
 
+# Instalar dependencias del sistema necesarias para las extensiones
+RUN apt-get update && apt-get install -y \
+    libzip-dev \
+    libpng-dev \
+    libjpeg-dev \
+    libfreetype6-dev \
+    libicu-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Configurar extensión GD con soporte para JPEG y FreeType
+RUN docker-php-ext-configure gd --with-freetype --with-jpeg
+
 # Instalar extensiones de PHP necesarias
-RUN docker-php-ext-install pdo pdo_mysql mysqli
+RUN docker-php-ext-install \
+    pdo \
+    pdo_mysql \
+    mysqli \
+    gd \
+    zip \
+    intl \
+    exif \
+    opcache
+
+# Habilitar extensiones adicionales
+RUN docker-php-ext-enable opcache
 
 # Habilitar mod_rewrite de Apache
 RUN a2enmod rewrite

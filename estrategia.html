@@ -702,27 +702,45 @@
 
           if (visualesGuardados) {
             const visuales = JSON.parse(visualesGuardados);
-            colores = visuales.colores || [];
-            imagePrompts = visuales.imagePrompts || [];
-            imageSeeds = visuales.imageSeeds || [];
-            imageUrls = visuales.imageUrls || [];
 
-            // Si tenemos URLs guardadas, cargarlas directamente
-            if (imageUrls.length > 0) {
+            // Verificar que tengamos todos los datos necesarios
+            if (
+              visuales.imageUrls &&
+              visuales.imageUrls.length > 0 &&
+              visuales.colores &&
+              visuales.colores.length > 0 &&
+              visuales.imagePrompts &&
+              visuales.imagePrompts.length > 0
+            ) {
+              console.log("✅ Cargando visuales desde localStorage (caché)");
+
+              colores = visuales.colores;
+              imagePrompts = visuales.imagePrompts;
+              imageSeeds = visuales.imageSeeds || [];
+              imageUrls = visuales.imageUrls;
+
+              // Cargar imágenes directamente desde las URLs guardadas
               imageUrls.forEach((url, index) => {
                 const img = document.getElementById(`img${index + 1}`);
-                if (img) {
+                if (img && url) {
                   img.src = url;
                 }
-                document.getElementById(
-                  `prompt${index + 1}`
-                ).textContent = `"${imagePrompts[index]}"`;
+                if (imagePrompts[index]) {
+                  document.getElementById(
+                    `prompt${index + 1}`
+                  ).textContent = `"${imagePrompts[index]}"`;
+                }
               });
 
               cargarColores();
-              return; // Salir si ya tenemos todo
+              mostrarToast("✅ Visuales cargados desde caché");
+              return; // Salir - NO hacer llamada a la API
             }
           }
+
+          console.log(
+            "⚠️ No hay visuales en caché, intentando cargar desde servidor..."
+          );
 
           // Si no hay visuales guardados, intentar cargar desde el servidor
           if (idCampania) {
@@ -741,6 +759,8 @@
               );
 
               if (imagenes.length > 0) {
+                console.log("✅ Cargando imágenes desde el servidor");
+
                 // Cargar imágenes desde el servidor
                 imagenes.forEach((img, index) => {
                   const imgElement = document.getElementById(`img${index + 1}`);
@@ -759,12 +779,19 @@
 
                 cargarColores();
                 actualizarVisualesEnStorage();
+                mostrarToast("✅ Imágenes cargadas desde el servidor");
                 return; // Salir si cargamos desde el servidor
               }
             }
           }
 
+          console.log(
+            "⚠️ No hay datos en servidor, generando nuevos visuales con IA..."
+          );
+
           // Si no hay nada guardado, generar nuevos visuales con IA
+          mostrarToast("🔄 Generando visuales con IA...");
+
           const payload = {
             mode: "visuals",
             chatbot_data: respuestas,
@@ -807,19 +834,15 @@
 
             // Cargar colores
             cargarColores();
-            // Guardar visuales en localStorage para usar en campania_preliminar.html
-            localStorage.setItem(
-              "visuales_generados",
-              JSON.stringify({
-                colores: colores,
-                imagePrompts: imagePrompts,
-                timestamp: new Date().toISOString(),
-              })
-            );
+
+            // IMPORTANTE: actualizarVisualesEnStorage() se llamará automáticamente
+            // desde cargarImagen() cuando se generen las URLs
+
+            mostrarToast("✅ Visuales generados exitosamente");
           }
         } catch (e) {
           console.error("Error cargando visuales:", e);
-          mostrarToast("Error al cargar visuales", "error");
+          mostrarToast("❌ Error al cargar visuales", "error");
         }
       }
 
@@ -1111,9 +1134,9 @@
             item.archivos
           }" target="_blank" style="color: #00eaff;">Ver archivo</a></td>
           <td>${item.tipo}</td>
-          <td><div class="imagen-check ${
-            item.campana ? "checked" : ""
-          }"></div></td>`;
+          <td style="color: #00ffa6; font-weight: 500;">${
+            item.campana || "-"
+          }</td>`;
           tbody.appendChild(tr);
         });
       }
@@ -1124,13 +1147,13 @@
           e.preventDefault();
 
           planContenido.push({
-            fecha: registro_fecha.value,
-            pilar: pilar.value,
+            fecha: document.getElementById("registro-fecha").value,
+            pilar: document.getElementById("pilar").value,
             estado: "Enproceso",
-            acciones: acciones.value,
-            archivos: archivos.value,
-            tipo: tipo_contenido.value,
-            campana: false,
+            acciones: document.getElementById("acciones").value,
+            archivos: document.getElementById("archivos").value,
+            tipo: document.getElementById("tipo_contenido").value,
+            campana: respuestas.pregunta1 || "Sin campaña",
           });
 
           guardarPlan();

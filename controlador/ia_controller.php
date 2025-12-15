@@ -53,7 +53,7 @@ define('IA_PROVIDER', 'GEMINI'); // Opciones disponibles: 'GEMINI', 'CHATGPT', '
 // Para generar una API key de GEMINI hay que entrar a https://aistudio.google.com/api-keys
 // Dar click en crear clave de API, Darle un nombre a la clave, crear un proyecto o si ya existe uno simplemente seleccionarlo.
 // Y listo, clave generada por si alguien gusta probarlo 😊
-define('GEMINI_API_KEY', 'AIzaSyArr1jN9t4UOPLDcFkMazSnQuvg4-QU0Ts');
+define('GEMINI_API_KEY', 'AIzaSyCGu1VsBpAkBrng55yDYCGlhFo-jE6QD2I');
 define('OPENAI_API_KEY', 'TU_API_KEY_DE_OPENAI_AQUI');
 define('CLAUDE_API_KEY', 'TU_API_KEY_DE_CLAUDE_AQUI');
 define('META_API_KEY', 'TU_API_KEY_DE_META_AQUI');

@@ -1,0 +1,81 @@
+# ============================================
+# ARCHIVOS DE ENTORNO Y CONFIGURACIÓN
+# ============================================
+.env
+.env.local
+.env.*.local
+
+# ============================================
+# DEPENDENCIAS
+# ============================================
+/vendor/
+node_modules/
+composer.lock
+
+# ============================================
+# IDE Y EDITORES
+# ============================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# ============================================
+# LOGS Y TEMPORALES
+# ============================================
+*.log
+logs/
+*.tmp
+*.temp
+*.cache
+
+# ============================================
+# SISTEMA OPERATIVO
+# ============================================
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# ============================================
+# DOCKER
+# ============================================
+docker-compose.override.yml
+
+# ============================================
+# JENKINS
+# ============================================
+.jenkins/
+
+# ============================================
+# RECURSOS GENERADOS (ENTREGABLES)
+# ============================================
+Recursos/Entregables/*
+!Recursos/Entregables/.gitkeep
+
+# ============================================
+# ARCHIVOS DE BACKUP
+# ============================================
+*.bak
+*.backup
+*.old
+
+# ============================================
+# ARCHIVOS SENSIBLES
+# ============================================
+*.pem
+*.key
+*.crt
+credentials.json
+secrets.json
+
+CI_CD_README.md
+deploy.sh
+DEPLOYMENT_GUIDE.md
+docker-compose.yml
+Dockerfile
+install-Jenkins.ps1
+JENKINS_SETUP.md
+Jenkinsfile
+docker-compose.jenkins.yml
