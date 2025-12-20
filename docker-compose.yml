@@ -1,73 +1,38 @@
-version: "3.8"
-
 services:
-  # Base de datos MySQL
-  db:
-    image: mysql:8.0
-    container_name: marketing_db
-    restart: always
-    environment:
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
-      MYSQL_DATABASE: ${MYSQL_DATABASE}
-      MYSQL_USER: ${MYSQL_USER}
-      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
-    volumes:
-      - db_data:/var/lib/mysql
-      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+  marketing-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: marketing_automatizado
     ports:
-      - "3306:3306"
-    networks:
-      - marketing_network
+      - "8080:80"
+    environment:
+      # Configuración de MySQL
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-rootpassword}
+
+      # API Keys
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      CLAUDE_API_KEY: ${CLAUDE_API_KEY:-}
+      META_API_KEY: ${META_API_KEY:-}
+
+      # Configuración de la aplicación
+      APP_ENV: ${APP_ENV:-production}
+      APP_DEBUG: ${APP_DEBUG:-false}
+    volumes:
+      # Persistir datos de MySQL
+      - mysql_data:/var/lib/mysql
+      # Montar el código fuente para desarrollo
+      - ./:/var/www/html/
+      # Persistir recursos generados (aunque con el montaje anterior ya estarían, reforzamos)
+      - ./Recursos/Entregables:/var/www/html/Recursos/Entregables
+    restart: unless-stopped
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
-      timeout: 20s
-      retries: 10
-
-  # Aplicación PHP
-  web:
-    build: .
-    container_name: marketing_web
-    restart: always
-    depends_on:
-      db:
-        condition: service_healthy
-    ports:
-      - "${WEB_PORT}:80"
-    volumes:
-      - ./Recursos:/var/www/html/Recursos
-      - ./vendor:/var/www/html/vendor
-    environment:
-      DB_HOST: ${DB_HOST}
-      DB_NAME: ${DB_NAME}
-      DB_USER: ${DB_USER}
-      DB_PASS: ${DB_PASS}
-      GEMINI_API_KEY: ${GEMINI_API_KEY}
-      OPENAI_API_KEY: ${OPENAI_API_KEY}
-      CLAUDE_API_KEY: ${CLAUDE_API_KEY}
-      APP_ENV: ${APP_ENV}
-      APP_DEBUG: ${APP_DEBUG}
-    networks:
-      - marketing_network
-
-  # phpMyAdmin (opcional, para administración)
-  phpmyadmin:
-    image: phpmyadmin:latest
-    container_name: marketing_phpmyadmin
-    restart: always
-    depends_on:
-      - db
-    ports:
-      - "${PHPMYADMIN_PORT}:80"
-    environment:
-      PMA_HOST: ${DB_HOST}
-      PMA_USER: ${MYSQL_USER}
-      PMA_PASSWORD: ${MYSQL_PASSWORD}
-    networks:
-      - marketing_network
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
 volumes:
-  db_data:
-
-networks:
-  marketing_network:
-    driver: bridge
+  mysql_data:
+    driver: local

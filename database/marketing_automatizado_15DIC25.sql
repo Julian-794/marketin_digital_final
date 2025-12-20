@@ -60,8 +60,8 @@ CREATE TABLE `campanias` (
 -- Volcado de datos para la tabla `campanias`
 --
 
-INSERT INTO `campanias` (`id_campania`, `id_usuario`, `nombre`, `descripcion`, `objetivo_principal`, `estado`, `fecha_inicio`, `fecha_fin`, `creado_en`, `actualizado_en`) VALUES
-(3, 6, 'Brief', 'Producto/Servicio: da', 'da', 'borrador', NULL, NULL, '2025-12-14 20:19:10', NULL);
+/* INSERT INTO `campanias` (`id_campania`, `id_usuario`, `nombre`, `descripcion`, `objetivo_principal`, `estado`, `fecha_inicio`, `fecha_fin`, `creado_en`, `actualizado_en`) VALUES
+(3, 6, 'Brief', 'Producto/Servicio: da', 'da', 'borrador', NULL, NULL, '2025-12-14 20:19:10', NULL); */
 
 -- --------------------------------------------------------
 
@@ -131,8 +131,7 @@ CREATE TABLE `usuarios` (
 -- Volcado de datos para la tabla `usuarios`
 --
 
-INSERT INTO `usuarios` (`id_usuario`, `nombre_completo`, `email`, `password_hash`, `rol`, `creado_en`) VALUES
-(6, 'Carlos', 'joansebas796@gmail.com', '$2y$10$5RywtLUzZ.1aMKpvJTQHxO1L3KKzaNNZqF1n.RglN0vG7/hXEa3C.', 'usuario', '2025-12-14 20:14:24');
+/* INSERT INTO `usuarios` ... (Datos de prueba eliminados) */
 
 --
 -- Índices para tablas volcadas
@@ -189,13 +188,13 @@ ALTER TABLE `usuarios`
 -- AUTO_INCREMENT de la tabla `agentes`
 --
 ALTER TABLE `agentes`
-  MODIFY `id_agente` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+  MODIFY `id_agente` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1;
 
 --
 -- AUTO_INCREMENT de la tabla `campanias`
 --
 ALTER TABLE `campanias`
-  MODIFY `id_campania` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id_campania` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1;
 
 --
 -- AUTO_INCREMENT de la tabla `campania_agente`
@@ -213,13 +212,13 @@ ALTER TABLE `ejecuciones_agente`
 -- AUTO_INCREMENT de la tabla `entregables`
 --
 ALTER TABLE `entregables`
-  MODIFY `id_entregable` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+  MODIFY `id_entregable` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1;
 
 --
 -- AUTO_INCREMENT de la tabla `usuarios`
 --
 ALTER TABLE `usuarios`
-  MODIFY `id_usuario` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id_usuario` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1;
 
 --
 -- Restricciones para tablas volcadas

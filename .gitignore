@@ -70,12 +70,10 @@ Recursos/Entregables/*
 credentials.json
 secrets.json
 
+# Archivos de CI/CD que no queremos en el repositorio
 CI_CD_README.md
 deploy.sh
 DEPLOYMENT_GUIDE.md
-docker-compose.yml
-Dockerfile
 install-Jenkins.ps1
 JENKINS_SETUP.md
-Jenkinsfile
 docker-compose.jenkins.yml

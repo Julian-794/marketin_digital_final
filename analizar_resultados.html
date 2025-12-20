@@ -8,24 +8,120 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
     />
     <link rel="stylesheet" href="css/estilos2.css" />
+    <!-- Protección de sesión -->
+    <script src="js/session-guard.js"></script>
   </head>
 
   <body>
     <div class="app-container">
-      <h1>Analizar Resultados</h1>
+      <h1>📊 Análisis de Resultados</h1>
 
       <p>
         Aquí podrás observar el análisis general basado en la información de tus
         campañas.
       </p>
 
-      <section class="resultados-box">
-        <h2>Rendimiento General</h2>
-        <p>• Engagement estimado: <b>Alto</b></p>
-        <p>• Alcance proyectado: <b>+45%</b></p>
-        <p>• Conversión esperada: <b>Moderada</b></p>
-        <p>• Recomendaciones: Fortalecer CTA y segmentación geográfica.</p>
-      </section>
+      <!-- Indicador de carga -->
+      <div id="loading" style="text-align: center; padding: 20px">
+        <i class="fa-solid fa-spinner fa-spin" style="font-size: 2em"></i>
+        <p>Cargando estadísticas...</p>
+      </div>
+
+      <!-- Contenedor de estadísticas (oculto inicialmente) -->
+      <div id="estadisticas" style="display: none">
+        <!-- Resumen General -->
+        <section class="resultados-box">
+          <h2>📈 Resumen General</h2>
+          <div
+            style="
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+              gap: 15px;
+            "
+          >
+            <div>
+              <p><strong>Total de Campañas:</strong></p>
+              <p style="font-size: 1.5em; color: #4caf50" id="total-campanias">
+                0
+              </p>
+            </div>
+            <div>
+              <p><strong>Campañas Activas:</strong></p>
+              <p
+                style="font-size: 1.5em; color: #2196f3"
+                id="campanias-activas"
+              >
+                0
+              </p>
+            </div>
+            <div>
+              <p><strong>Campañas Completadas:</strong></p>
+              <p
+                style="font-size: 1.5em; color: #ff9800"
+                id="campanias-completadas"
+              >
+                0
+              </p>
+            </div>
+            <div>
+              <p><strong>Borradores:</strong></p>
+              <p
+                style="font-size: 1.5em; color: #9e9e9e"
+                id="campanias-borrador"
+              >
+                0
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Rendimiento de Ejecuciones -->
+        <section class="resultados-box">
+          <h2>🤖 Rendimiento de Agentes IA</h2>
+          <p>• Total de ejecuciones: <b id="total-ejecuciones">0</b></p>
+          <p>
+            • Ejecuciones exitosas:
+            <b style="color: #4caf50" id="ejecuciones-exitosas">0</b>
+          </p>
+          <p>
+            • Ejecuciones fallidas:
+            <b style="color: #f44336" id="ejecuciones-fallidas">0</b>
+          </p>
+          <p>• Tasa de éxito: <b id="tasa-exito">0%</b></p>
+        </section>
+
+        <!-- Entregables Generados -->
+        <section class="resultados-box">
+          <h2>📄 Entregables Generados</h2>
+          <p>• Total de entregables: <b id="total-entregables">0</b></p>
+          <p>• Tipos diferentes: <b id="tipos-entregables">0</b></p>
+        </section>
+
+        <!-- Campañas Recientes -->
+        <section class="resultados-box">
+          <h2>🕒 Campañas Recientes</h2>
+          <div id="campanias-recientes">
+            <p style="color: #999">No hay campañas recientes</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- Mensaje de error (oculto inicialmente) -->
+      <div
+        id="error"
+        style="
+          display: none;
+          padding: 20px;
+          background: #ffebee;
+          border-radius: 8px;
+          color: #c62828;
+        "
+      >
+        <p>
+          <i class="fa-solid fa-exclamation-triangle"></i>
+          <span id="error-message"></span>
+        </p>
+      </div>
 
       <div class="buttons">
         <button class="btn btn-blue" onclick="location.href='panel.php'">
@@ -33,5 +129,114 @@
         </button>
       </div>
     </div>
+
+    <script>
+      // Cargar estadísticas al cargar la página
+      document.addEventListener("DOMContentLoaded", cargarEstadisticas);
+
+      async function cargarEstadisticas() {
+        try {
+          const response = await fetch("controlador/analisis_controller.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "obtener_estadisticas" }),
+          });
+
+          const result = await response.json();
+
+          if (result.status === "success") {
+            mostrarEstadisticas(result.data);
+          } else {
+            throw new Error(result.message || "Error al cargar estadísticas");
+          }
+        } catch (error) {
+          mostrarError(error.message);
+        }
+      }
+
+      function mostrarEstadisticas(data) {
+        // Ocultar loading y mostrar estadísticas
+        document.getElementById("loading").style.display = "none";
+        document.getElementById("estadisticas").style.display = "block";
+
+        // Resumen de campañas
+        document.getElementById("total-campanias").textContent =
+          data.campanias.total_campanias || 0;
+        document.getElementById("campanias-activas").textContent =
+          data.campanias.campanias_activas || 0;
+        document.getElementById("campanias-completadas").textContent =
+          data.campanias.campanias_completadas || 0;
+        document.getElementById("campanias-borrador").textContent =
+          data.campanias.campanias_borrador || 0;
+
+        // Ejecuciones
+        document.getElementById("total-ejecuciones").textContent =
+          data.ejecuciones.total_ejecuciones || 0;
+        document.getElementById("ejecuciones-exitosas").textContent =
+          data.ejecuciones.ejecuciones_exitosas || 0;
+        document.getElementById("ejecuciones-fallidas").textContent =
+          data.ejecuciones.ejecuciones_fallidas || 0;
+        document.getElementById("tasa-exito").textContent =
+          data.tasa_exito + "%";
+
+        // Entregables
+        document.getElementById("total-entregables").textContent =
+          data.entregables.total_entregables || 0;
+        document.getElementById("tipos-entregables").textContent =
+          data.entregables.tipos_diferentes || 0;
+
+        // Campañas recientes
+        const campaniasRecientes = data.campanias_recientes || [];
+        const contenedorRecientes = document.getElementById(
+          "campanias-recientes"
+        );
+
+        if (campaniasRecientes.length > 0) {
+          contenedorRecientes.innerHTML = campaniasRecientes
+            .map(
+              (campania) => `
+            <div style="padding: 10px; margin: 5px 0; background: #f5f5f5; border-radius: 5px;">
+              <p style="margin: 0;"><strong>${campania.nombre}</strong></p>
+              <p style="margin: 5px 0; font-size: 0.9em; color: #666;">
+                ${campania.objetivo_principal || "Sin objetivo definido"}
+              </p>
+              <p style="margin: 0; font-size: 0.85em;">
+                <span style="padding: 2px 8px; background: ${getEstadoColor(
+                  campania.estado
+                )}; color: white; border-radius: 3px; font-size: 0.8em;">
+                  ${campania.estado}
+                </span>
+                <span style="color: #999; margin-left: 10px;">
+                  <i class="fa-solid fa-calendar"></i> ${
+                    campania.fecha_creacion
+                  }
+                </span>
+              </p>
+            </div>
+          `
+            )
+            .join("");
+        } else {
+          contenedorRecientes.innerHTML =
+            '<p style="color: #999;">No hay campañas registradas aún</p>';
+        }
+      }
+
+      function getEstadoColor(estado) {
+        const colores = {
+          activa: "#4CAF50",
+          completada: "#FF9800",
+          borrador: "#9E9E9E",
+          pausada: "#2196F3",
+        };
+        return colores[estado] || "#9E9E9E";
+      }
+
+      function mostrarError(mensaje) {
+        document.getElementById("loading").style.display = "none";
+        document.getElementById("error").style.display = "block";
+        document.getElementById("error-message").textContent = mensaje;
+      }
+    </script>
   </body>
 </html>

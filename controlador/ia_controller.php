@@ -49,23 +49,37 @@
 define('IA_PROVIDER', 'GEMINI'); // Opciones disponibles: 'GEMINI', 'CHATGPT', 'CLAUDE', 'META'
 
 // --- API KEYS ---
-// Asegúrate de que la key corresponda al proveedor seleccionado arriba.
-// Para generar una API key de GEMINI hay que entrar a https://aistudio.google.com/api-keys
-// Dar click en crear clave de API, Darle un nombre a la clave, crear un proyecto o si ya existe uno simplemente seleccionarlo.
-// Y listo, clave generada por si alguien gusta probarlo 😊
-define('GEMINI_API_KEY', 'AIzaSyCGu1VsBpAkBrng55yDYCGlhFo-jE6QD2I');
-define('OPENAI_API_KEY', 'TU_API_KEY_DE_OPENAI_AQUI');
-define('CLAUDE_API_KEY', 'TU_API_KEY_DE_CLAUDE_AQUI');
-define('META_API_KEY', 'TU_API_KEY_DE_META_AQUI');
+// Las API keys se cargan desde variables de entorno (.env)
+// Para configurarlas, edita el archivo .env en la raíz del proyecto
+
+// Cargar variables de entorno desde .env si existe
+if (file_exists(__DIR__ . '/../.env')) {
+    $lines = file(__DIR__ . '/../.env', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+    foreach ($lines as $line) {
+        if (strpos(trim($line), '#') === 0) continue;
+        if (strpos($line, '=') === false) continue;
+        list($name, $value) = explode('=', $line, 2);
+        $_ENV[trim($name)] = trim($value);
+    }
+}
+
+define('GEMINI_API_KEY', $_ENV['GEMINI_API_KEY'] ?? getenv('GEMINI_API_KEY') ?? '');
+define('OPENAI_API_KEY', $_ENV['OPENAI_API_KEY'] ?? getenv('OPENAI_API_KEY') ?? '');
+define('CLAUDE_API_KEY', $_ENV['CLAUDE_API_KEY'] ?? getenv('CLAUDE_API_KEY') ?? '');
+define('META_API_KEY', $_ENV['META_API_KEY'] ?? getenv('META_API_KEY') ?? '');
 
 // Importación de proveedores
 require_once 'AI/GeminiProvider.php';
 require_once 'AI/ChatGPTProvider.php';
 require_once 'AI/ClaudeProvider.php';
 require_once 'AI/MetaProvider.php';
+require_once __DIR__ . '/../modelo/AgenteModel.php';
 
 class IAController {
     private $provider;
+    private $agenteModel;
+
+
     
     /**
      * Configuración de Preguntas del Chatbot
@@ -103,22 +117,43 @@ class IAController {
     ];
 
     public function __construct() {
-        // Inicializa el proveedor seleccionado en la configuración
+        // Validar que la API key esté configurada
+        $apiKey = '';
         switch (IA_PROVIDER) {
             case 'CHATGPT':
-                $this->provider = new ChatGPTProvider(OPENAI_API_KEY);
+                $apiKey = OPENAI_API_KEY;
+                if (empty($apiKey)) {
+                    throw new Exception('API Key de OpenAI no configurada. Por favor configura OPENAI_API_KEY en el archivo .env');
+                }
+                $this->provider = new ChatGPTProvider($apiKey);
                 break;
             case 'CLAUDE':
-                $this->provider = new ClaudeProvider(CLAUDE_API_KEY);
+                $apiKey = CLAUDE_API_KEY;
+                if (empty($apiKey)) {
+                    throw new Exception('API Key de Claude no configurada. Por favor configura CLAUDE_API_KEY en el archivo .env');
+                }
+                $this->provider = new ClaudeProvider($apiKey);
                 break;
             case 'META':
-                $this->provider = new MetaProvider(META_API_KEY);
+                $apiKey = META_API_KEY;
+                if (empty($apiKey)) {
+                    throw new Exception('API Key de Meta no configurada. Por favor configura META_API_KEY en el archivo .env');
+                }
+                $this->provider = new MetaProvider($apiKey);
                 break;
             case 'GEMINI':
             default:
-                $this->provider = new GeminiProvider(GEMINI_API_KEY);
+                $apiKey = GEMINI_API_KEY;
+                if (empty($apiKey)) {
+                    throw new Exception('API Key de Gemini no configurada. Por favor configura GEMINI_API_KEY en el archivo .env');
+                }
+                $this->provider = new GeminiProvider($apiKey);
                 break;
         }
+
+        // Inicializar Model
+        $this->agenteModel = new AgenteModel();
+
     }
 
     /**
@@ -128,20 +163,60 @@ class IAController {
      * @return string JSON con la respuesta ('status' => 'success'|'error', 'data' => '...')
      */
     public function procesarSolicitud($requestData) {
+        // Validar que se recibieron datos
+        if (empty($requestData)) {
+            return json_encode([
+                'status' => 'error',
+                'message' => 'No se recibieron datos en la solicitud'
+            ]);
+        }
+
         // Caso 1: Prompt directo (Legacy / Pruebas rápidas)
         if (isset($requestData['prompt']) && !isset($requestData['chatbot_data'])) {
-            return $this->generarRespuesta($requestData['prompt']);
+            // Validar que el prompt no esté vacío
+            $prompt = trim($requestData['prompt']);
+            if (empty($prompt)) {
+                return json_encode([
+                    'status' => 'error',
+                    'message' => 'El prompt no puede estar vacío'
+                ]);
+            }
+            return $this->ejecutarGeneracion($prompt);
         }
 
         // Caso 2: Generación de Informe Estratégico (Flujo principal)
         if (isset($requestData['chatbot_data'])) {
-            $agent = $requestData['agent'] ?? 'Consultor de Marketing Senior';
             $chatbotData = $requestData['chatbot_data'];
+            
+            // Validar que chatbot_data no esté vacío
+            if (empty($chatbotData) || !is_array($chatbotData)) {
+                return json_encode([
+                    'status' => 'error',
+                    'message' => 'Los datos del chatbot están vacíos o son inválidos'
+                ]);
+            }
+
+            // Validar que haya al menos algunos datos relevantes
+            $datosRelevantes = array_filter($chatbotData, function($valor) {
+                if (is_array($valor)) {
+                    return !empty($valor);
+                }
+                return !empty(trim($valor));
+            });
+
+            if (count($datosRelevantes) < 3) {
+                return json_encode([
+                    'status' => 'error',
+                    'message' => 'Se requieren al menos 3 respuestas del chatbot para generar un informe'
+                ]);
+            }
+
+            $agentName = $requestData['agent'] ?? 'Consultor de Marketing Senior';
             
             // NUEVO: Modo de generación de visuales (Imágenes y Colores)
             if (isset($requestData['mode']) && $requestData['mode'] === 'visuals') {
                 $prompt = $this->construirPromptCreativo($chatbotData);
-                return $this->generarRespuesta($prompt);
+                return $this->ejecutarGeneracion($prompt); // Usar método helper
             }
 
             // Carga dinámica del template del agente basado en el ID o Contexto
@@ -162,32 +237,126 @@ class IAController {
             
             // Construye el prompt complejo combinando rol, datos y template
             $creativeContext = $requestData['creative_context'] ?? null;
-            $prompt = $this->construirPromptInforme($agent, $chatbotData, $template, $creativeContext);
+            $prompt = $this->construirPromptInforme($agentName, $chatbotData, $template, $creativeContext);
             
-            return $this->generarRespuesta($prompt);
+            // --- LÓGICA DE REGISTRO EN BD ---
+            $idCampania = $requestData['id_campania'] ?? null;
+            $idEjecucion = null;
+
+            if ($idCampania) {
+                try {
+                    // 1. Obtener/Crear Agente
+                    // Usamos un código interno seguro basado en el nombre del agente o un default
+                    $codigoAgente = $requestData['agent_id'] ?? 'STRATEGY_DIRECTOR'; 
+                    $agentIdBD = $this->agenteModel->obtenerOInsertarAgente($codigoAgente, $agentName, 'Estrategia');
+                    
+                    // 2. Asociar a Campaña
+                    $relacionId = $this->agenteModel->obtenerOCrearRelacion($idCampania, $agentIdBD);
+                    
+                    // 3. Registrar Inicio Ejecución
+                    $idEjecucion = $this->agenteModel->iniciarEjecucion($relacionId, $chatbotData); 
+                    // Nota: Guardamos los datos del chatbot como entrada para ser más legible, no el prompt gigante
+                    
+                } catch (Exception $e) {
+                    error_log("Error al registrar inicio de ejecución: " . $e->getMessage());
+                    // No detenemos el flujo si falla el registro, solo logueamos
+                }
+            }
+
+            // Ejecutar Generación
+            try {
+                // Llamamos a generarTextoDirecto (método privado nuevo)
+                $respuestaTexto = $this->generarTextoDirecto($prompt);
+
+                // Si hay ID ejecución, actualizamos como exitoso
+                if ($idEjecucion) {
+                    $this->agenteModel->finalizarEjecucion($idEjecucion, $respuestaTexto, 'completado');
+                    // Guardar entregable también
+                    $this->agenteModel->guardarEntregable($idCampania, 'Estrategia de Marketing', $respuestaTexto);
+                }
+
+                return json_encode(['status' => 'success', 'data' => $respuestaTexto]);
+
+            } catch (Exception $e) {
+                // Si hay ID ejecución, actualizamos como error
+                if ($idEjecucion) {
+                    $this->agenteModel->finalizarEjecucion($idEjecucion, null, 'error', $e->getMessage());
+                }
+
+                error_log("IA Controller Error: " . $e->getMessage());
+                return json_encode(['status' => 'error', 'message' => $e->getMessage()]);
+            }
         }
 
-        return json_encode(['error' => 'Solicitud inválida. Se requieren datos "chatbot_data" o "prompt".']);
+        return json_encode([
+            'status' => 'error',
+            'message' => 'Solicitud inválida. Se requieren datos "chatbot_data" o "prompt".'
+        ]);
     }
 
     /**
-     * Envía el prompt al proveedor de IA y maneja errores.
+     * Wrapper simple para compatibilidad con llamadas antiguas o modo visuals
      */
-    private function generarRespuesta($prompt) {
+    private function ejecutarGeneracion($prompt) {
         try {
-            error_log("IA Controller: Iniciando generación con " . IA_PROVIDER);
-            $respuesta = $this->provider->generarTexto($prompt);
-            
-            // Verificación básica de errores en la respuesta de texto
-            if (strpos($respuesta, 'Error') === 0) {
-                throw new Exception($respuesta);
-            }
-
-            return json_encode(['status' => 'success', 'data' => $respuesta]);
+            $texto = $this->generarTextoDirecto($prompt);
+            return json_encode(['status' => 'success', 'data' => $texto]);
         } catch (Exception $e) {
-            error_log("IA Controller Error: " . $e->getMessage());
             return json_encode(['status' => 'error', 'message' => $e->getMessage()]);
         }
+    }
+
+    /**
+     * Método central de generación que devuelve TEXTO PURO (o lanza excepción)
+     * Reemplaza al antiguo generarRespuesta que devolvía JSON
+     */
+    private function generarTextoDirecto($prompt) {
+        // Silenciar errores de PHP para evitar romper el JSON
+        ini_set('display_errors', 0);
+        error_reporting(E_ALL & ~E_NOTICE & ~E_WARNING & ~E_DEPRECATED);
+
+        // Validación final: prompt no vacío
+        $prompt = trim($prompt);
+        if (empty($prompt)) {
+            throw new Exception('El prompt está vacío. No se puede generar respuesta.');
+        }
+
+        // Validación de longitud mínima
+        if (strlen($prompt) < 10) {
+            throw new Exception('El prompt es demasiado corto.');
+        }
+
+        // Validación de longitud máxima
+        if (strlen($prompt) > 30000) {
+            throw new Exception('El prompt es demasiado largo. Máximo 30,000 caracteres.');
+        }
+
+        error_log("IA Controller: Iniciando generación con " . IA_PROVIDER);
+        
+        $respuesta = $this->provider->generarTexto($prompt);
+        
+        // Verificación errores texto
+        if (strpos($respuesta, 'Error') === 0) {
+            throw new Exception($respuesta);
+        }
+
+        if (empty(trim($respuesta))) {
+            throw new Exception('La API devolvió una respuesta vacía');
+        }
+
+        // LIMPIEZA DE MARKDOWN
+        if (preg_match('/```(?:json)?\s*([\s\S]*?)\s*```/', $respuesta, $matches)) {
+            $respuesta = trim($matches[1]);
+        }
+
+        error_log("IA Controller: Generación exitosa.");
+
+        return $respuesta;
+    }
+    
+    // Método antiguo renombrado/deprecado para referencia (no se llama)
+    private function generarRespuesta_DEPRECATED($prompt) {
+        return $this->ejecutarGeneracion($prompt);
     }
 
     /**
@@ -279,8 +448,22 @@ class IAController {
 // Solo procesa peticiones POST
 if (isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] === 'POST') {
     // Leer input JSON
-    $json = file_get_contents('php://input');
-    $data = json_decode($json, true);
+    $input = file_get_contents('php://input');
+    
+    // DEBUG: Guardar el input recibido para inspección
+    file_put_contents(__DIR__ . '/../debug_payload.txt', $input);
+    
+    // Intentar decodificar
+    $data = json_decode($input, true);
+    
+    // Verificar errores de JSON
+    if (json_last_error() !== JSON_ERROR_NONE) {
+        echo json_encode([
+            'status' => 'error', 
+            'message' => 'JSON de entrada inválido: ' . json_last_error_msg()
+        ]);
+        exit;
+    }
     
     $controller = new IAController();
     

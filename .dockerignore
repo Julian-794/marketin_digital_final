@@ -33,17 +33,12 @@ desktop.ini
 
 # Docker
 docker-compose.override.yml
-.dockerignore
-Dockerfile
 
-# CI/CD
-Jenkinsfile
-.jenkins
-
-# Documentación
+# Documentación (excepto DOCKER_README.md)
 README.md
 docs/
-*.md
+DOCUMENTACION_SISTEMA.md
+README_DOCKER.md
 
 # Tests
 tests/

@@ -1,0 +1,1 @@
+{"mode":"visuals","chatbot_data":{"pregunta1":"Noam","pregunta2":"Dar a conocer Noam","pregunta3":"Noam","pregunta4":"Mexico","pregunta5":"Adultos","pregunta6":"100","pregunta7":["TikTok"],"pregunta8":"Acceso a Noam","pregunta9":"Ponte Noam"}}
